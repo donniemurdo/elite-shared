@@ -1,6 +1,6 @@
 # Elite Apps and Systems: handover note
 
-Last updated: 13 November 2026.
+Last updated: 3 December 2026.
 
 Read this before starting any piece of work. At the end of each piece of work, update the Done, To do, Infrastructure and Open sections, add a line to the change log, and change the existing line rather than adding a competing one. Where this note and a repo disagree, the repo wins; fix the note.
 
@@ -186,6 +186,7 @@ Built by Greg with Claude Code and agentic-fm on his Mac (`/Users/gwins/Developm
 * Merge (v18) works room by room. Two people in the same room both get kept, and the office picks one. The track deduction for headings other than wave, pinch and pencil is 0 until Greg says otherwise.
 * Photos upload inline as base64 in one request (up to 40 MB), which fails on poor signal. Split into one upload per photo.
 * Bed survey has no cloud upload at all.
+* EliteFM on FileMaker Cloud: the Claris ADK sees the open files but cannot read or change their schema (Cloud refuses it), so ADK work needs local copies. Get them from Admin Console > Backups > Download Backup, then Backups > Backup Message Center > Download (zip); this does not close the live file. The Databases tab Download only works once the file is closed, and the file arrives through the notifications bell, which is why it looked like it did nothing. Raise a Claris case only if no message appears in the Backup Message Center.
 * Soft furnishings app works in mm; Greg wants cm everywhere (one decimal), to change with the review work.
 * Soft furnishings app pre-fills critical choices (blind fit "Inside the recess", drop "Track to floor", pencil pleat, lined). Defaults look like measured answers. The app also computes sizes only, no fabric metres.
 * Brand mismatches in the soft furnishings app: 11 listed in [design/elite-design.md](design/elite-design.md) section 6. To fix against the design file.
@@ -202,12 +203,13 @@ Also agreed: everything in cm (one decimal allowed), and Curtainwise CSV or Exce
 
 **Design:** nothing open. Bed survey uses Elite CF; no SVG logos exist, the PNGs in `design/logos/` are the masters ([design/elite-design.md](design/elite-design.md) section 8).
 
-**EliteFM:** see [Docs/STATUS.md](https://github.com/donniemurdo/EliteFM/blob/main/Docs/STATUS.md) "Next session". As of 2026-10-09: finishing the `UI_Quote_Print` sliding test, then the quote send script. Survey import is not on the EliteFM roadmap; no FileMaker survey tables before Greg's go ahead and the Phase 1 gate.
+**EliteFM:** see [Docs/STATUS.md](https://github.com/donniemurdo/EliteFM/blob/main/Docs/STATUS.md) "Next session". Old system compared on 2026-12-03: [Docs/OLD_SYSTEM_GAP_LIST.md](https://github.com/donniemurdo/EliteFM/blob/main/Docs/OLD_SYSTEM_GAP_LIST.md). Greg to decide which old functions not on the roadmap to keep (suggested: needed for quote to invoice, parallel, retire), and the Copy Quote actions A to D in section 2 of that file. Elite_UI and Elite_Data XML exports still needed to confirm the new side (compared from the 2026-11-13 parse). Survey import is not on the EliteFM roadmap; no FileMaker survey tables before Greg's go ahead and the Phase 1 gate.
 
 ## 12. Change log
 
 | Date | What changed |
 |---|---|
+| 2026-12-03 | EliteFM: old system (XML export of 2026-12-03) compared with the new files and the roadmap; gap list and Copy Quote checklist (from the old Requote script) in EliteFM Docs/OLD_SYSTEM_GAP_LIST.md. Uplift Note then Delivery Note (Greg, 2026-11-27) added to Roadmap Phase 4. ADK can't work on the Cloud hosted files; local copies via the Backups tab. |
 | 2026-11-13 | EliteFM quote PDF: headings print as section bands, line rows finished (quantity, alternatives, discounts), page 1 header built with a navy logo made from the cream file (EliteFM Docs/Elite_Name_Only_Navy.png), rep email left off the quote. Delivery address lookup and delivery method logged in the EliteFM Roadmap. Next: totals and sign off. |
 | 2026-10-26 | Soft furnishings v18 built (PR #8): testing fixes (choice buttons, ceiling track deduction, bare floor flag, rail size from window, admin survey view, Teams status cards, merge when two people save one job, duplicate room flag, drop working in Excel). Deployed 18:03 UK, version d0bc02b2. v19 scope agreed (blind chains, office review, locking) and built in PR #9, waiting for Greg's OK. |
 | 2026-10-27 | Hotel Du Vin showed 0 rooms: a pre v18 browser copy (blank) replaced the job pointer. David's copy was safe; pointer and summary restored to it (Greg's OK). Hotfix v18.1 deployed 10:13 UK (version 5659f2fc): saves without a revision merge first. Commit 528e35c merged into the v19 branch (PR #9). |
