@@ -209,6 +209,7 @@ Also agreed: everything in cm (one decimal allowed), and Curtainwise CSV or Exce
 
 | Date | What changed |
 |---|---|
+| 2026-12-04 | EliteFM: customer delivery proposal written (EliteFM Docs/CUSTOMER_DELIVERY_PROPOSAL.md): Delivery line on the quote for the charge with markup, Deliveries and DeliveryLines for tracking part deliveries after Phase 2. Awaiting Greg's answers. Copy Quote now refuses to copy into a quote that is not Draft. |
 | 2026-12-04 | EliteFM (local files): View Quote and Send Quote buttons on the quote card; sending offers Mark as Sent; Sent lock (any status other than Draft locks prices, products and customer details; internal and supplier notes stay editable; back to Draft unlocks); delivery address picker from the customer's saved addresses plus "Save to list" for typed ones. Open: company Addresses tab, storing the sent PDF. |
 | 2026-12-04 | EliteFM quote PDF built in the local files via the ADK: totals and "Kind regards" sign off (PDF only), T&Cs page, page 2+ header, footer with company details and page number, and `UI_Quote_SendPDF` (PDF to temp folder, mail draft to the contact). Greg to test; no button yet. |
 | 2026-12-03 | EliteFM: offline copy of the old system opened locally works with the ADK (read, SQL, schema edits). ADK components installed in that copy only; never upload it as live. Elite_UI and Elite_Data local copies need the encryption password and decrypting first, and local Elite_UI must be repointed from the Cloud Elite_Data. Gap list items numbered G1 to G47 for Greg's keep, improve or drop decisions. |
