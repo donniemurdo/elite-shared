@@ -41,7 +41,7 @@ Survey apps (phones, offline first)  ->  FileMaker (sale and order)  ->  Xero (i
 |---|---|---|
 | Soft furnishings survey (curtains, blinds, pelmets, voiles, hardware) at the root of measure.elitecontractfurniture.co.uk, office admin page at `/admin/`, the Worker | [donniemurdo/elite-softfurnishing-survey](https://github.com/donniemurdo/elite-softfurnishing-survey) (private; the zip folder is named elite-curtain-survey) | In build, focus |
 | Bed survey at `/beds/` | [donniemurdo/elite-bed-survey](https://github.com/donniemurdo/elite-bed-survey) (private) | Backburner |
-| EliteFM (FileMaker) | [donniemurdo/EliteFM](https://github.com/donniemurdo/EliteFM) (docs only, .fmp12 not in git) | In build, focus. Phase 1 (quote PDF and email): print layout and send script built 2026-12-04 in the local files; Greg to test, then a Send Quote button. Resume point in its Docs/STATUS.md "Next session". |
+| EliteFM (FileMaker) | [donniemurdo/EliteFM](https://github.com/donniemurdo/EliteFM) (docs only, .fmp12 not in git) | In build, focus. Phase 1: quote PDF and email tested by Greg 2026-12-04; View Quote and Send Quote buttons, Sent lock and delivery address picker built the same day in the local files, Greg to test. Resume point in its Docs/STATUS.md "Next session". |
 | Shared files (this repo) | [donniemurdo/elite-shared](https://github.com/donniemurdo/elite-shared) | Handover note, `design/`, `docs/` |
 
 **EliteFM:** do not copy its rules here. Read its own files first:
@@ -209,6 +209,7 @@ Also agreed: everything in cm (one decimal allowed), and Curtainwise CSV or Exce
 
 | Date | What changed |
 |---|---|
+| 2026-12-04 | EliteFM (local files): View Quote and Send Quote buttons on the quote card; sending offers Mark as Sent; Sent lock (any status other than Draft locks prices, products and customer details; internal and supplier notes stay editable; back to Draft unlocks); delivery address picker from the customer's saved addresses plus "Save to list" for typed ones. Open: company Addresses tab, storing the sent PDF. |
 | 2026-12-04 | EliteFM quote PDF built in the local files via the ADK: totals and "Kind regards" sign off (PDF only), T&Cs page, page 2+ header, footer with company details and page number, and `UI_Quote_SendPDF` (PDF to temp folder, mail draft to the contact). Greg to test; no button yet. |
 | 2026-12-03 | EliteFM: offline copy of the old system opened locally works with the ADK (read, SQL, schema edits). ADK components installed in that copy only; never upload it as live. Elite_UI and Elite_Data local copies need the encryption password and decrypting first, and local Elite_UI must be repointed from the Cloud Elite_Data. Gap list items numbered G1 to G47 for Greg's keep, improve or drop decisions. |
 | 2026-12-03 | EliteFM: old system (XML export of 2026-12-03) compared with the new files and the roadmap; gap list and Copy Quote checklist (from the old Requote script) in EliteFM Docs/OLD_SYSTEM_GAP_LIST.md. Uplift Note then Delivery Note (Greg, 2026-11-27) added to Roadmap Phase 4. ADK can't work on the Cloud hosted files; local copies via the Backups tab. |
