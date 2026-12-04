@@ -203,12 +203,15 @@ Also agreed: everything in cm (one decimal allowed), and Curtainwise CSV or Exce
 
 **Design:** nothing open. Bed survey uses Elite CF; no SVG logos exist, the PNGs in `design/logos/` are the masters ([design/elite-design.md](design/elite-design.md) section 8).
 
+**Terms and conditions** (review 2026-12-04, [Claude Doc](https://claude.ai/artifact/Xfv5diqffc3KF3qAV7bf83)): website terms and refunds policy reviewed against how Elite now works and UK and Scots law. Not legal advice; a Scottish solicitor checks the final version. Main findings: consumers (Retail Beds) are covered but the terms are business only; no Scots governing law clause; payment (100% on acceptance) does not match invoicing per delivery; no clauses on delivery service levels, made to measure, installation or blind safety (BS EN 13120); terms and refunds page contradict on cancellation and damage reporting. Greg to decide the 8 points in the doc (consumer terms, deposit and payment days, reporting period, cancellation window, order acceptance, retention of title, storage, failed delivery charge). The final text goes in `AppSettings::QuoteTermsText` for the quote PDF. Website not changed.
+
 **EliteFM:** see [Docs/STATUS.md](https://github.com/donniemurdo/EliteFM/blob/main/Docs/STATUS.md) "Next session". Old system compared on 2026-12-03: [Docs/OLD_SYSTEM_GAP_LIST.md](https://github.com/donniemurdo/EliteFM/blob/main/Docs/OLD_SYSTEM_GAP_LIST.md). Greg to decide which old functions not on the roadmap to keep (suggested: needed for quote to invoice, parallel, retire), and the Copy Quote actions A to D in section 2 of that file. Elite_UI and Elite_Data XML exports still needed to confirm the new side (compared from the 2026-11-13 parse). Survey import is not on the EliteFM roadmap; no FileMaker survey tables before Greg's go ahead and the Phase 1 gate.
 
 ## 12. Change log
 
 | Date | What changed |
 |---|---|
+| 2026-12-04 | Terms and conditions and refunds policy reviewed (Claude Doc linked in section 11): recommended changes and suggested wording, 8 decisions for Greg, solicitor to check. Website not changed. |
 | 2026-12-04 | EliteFM: customer delivery proposal written (EliteFM Docs/CUSTOMER_DELIVERY_PROPOSAL.md): Delivery line on the quote for the charge with markup, Deliveries and DeliveryLines for tracking part deliveries after Phase 2. Awaiting Greg's answers. Copy Quote now refuses to copy into a quote that is not Draft. |
 | 2026-12-04 | EliteFM (local files): View Quote and Send Quote buttons on the quote card; sending offers Mark as Sent; Sent lock (any status other than Draft locks prices, products and customer details; internal and supplier notes stay editable; back to Draft unlocks); delivery address picker from the customer's saved addresses plus "Save to list" for typed ones. Open: company Addresses tab, storing the sent PDF. |
 | 2026-12-04 | EliteFM quote PDF built in the local files via the ADK: totals and "Kind regards" sign off (PDF only), T&Cs page, page 2+ header, footer with company details and page number, and `UI_Quote_SendPDF` (PDF to temp folder, mail draft to the contact). Greg to test; no button yet. |
