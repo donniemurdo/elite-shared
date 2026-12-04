@@ -1,6 +1,6 @@
 # Elite Apps and Systems: handover note
 
-Last updated: 3 December 2026.
+Last updated: 4 December 2026.
 
 Read this before starting any piece of work. At the end of each piece of work, update the Done, To do, Infrastructure and Open sections, add a line to the change log, and change the existing line rather than adding a competing one. Where this note and a repo disagree, the repo wins; fix the note.
 
@@ -41,7 +41,7 @@ Survey apps (phones, offline first)  ->  FileMaker (sale and order)  ->  Xero (i
 |---|---|---|
 | Soft furnishings survey (curtains, blinds, pelmets, voiles, hardware) at the root of measure.elitecontractfurniture.co.uk, office admin page at `/admin/`, the Worker | [donniemurdo/elite-softfurnishing-survey](https://github.com/donniemurdo/elite-softfurnishing-survey) (private; the zip folder is named elite-curtain-survey) | In build, focus |
 | Bed survey at `/beds/` | [donniemurdo/elite-bed-survey](https://github.com/donniemurdo/elite-bed-survey) (private) | Backburner |
-| EliteFM (FileMaker) | [donniemurdo/EliteFM](https://github.com/donniemurdo/EliteFM) (docs only, .fmp12 not in git) | In build, focus. Phase 1 (quote PDF and email): print layout lines and page 1 header done 2026-11-13; totals, T&Cs, later page header, footer and the send script still to build. Resume point in its Docs/STATUS.md "Next session". |
+| EliteFM (FileMaker) | [donniemurdo/EliteFM](https://github.com/donniemurdo/EliteFM) (docs only, .fmp12 not in git) | In build, focus. Phase 1 (quote PDF and email): print layout and send script built 2026-12-04 in the local files; Greg to test, then a Send Quote button. Resume point in its Docs/STATUS.md "Next session". |
 | Shared files (this repo) | [donniemurdo/elite-shared](https://github.com/donniemurdo/elite-shared) | Handover note, `design/`, `docs/` |
 
 **EliteFM:** do not copy its rules here. Read its own files first:
@@ -49,7 +49,7 @@ Survey apps (phones, offline first)  ->  FileMaker (sale and order)  ->  Xero (i
 [Docs/STATUS.md](https://github.com/donniemurdo/EliteFM/blob/main/Docs/STATUS.md),
 [Docs/ROADMAP.md](https://github.com/donniemurdo/EliteFM/blob/main/Docs/ROADMAP.md),
 [Standards/FileMakerStandards.md](https://github.com/donniemurdo/EliteFM/blob/main/Standards/FileMakerStandards.md).
-Built by Greg with Claude Code and agentic-fm on his Mac (`/Users/gwins/Development/FileMaker/EliteFM`). Claude never edits the .fmp12 directly; Greg pastes and confirms. Hosted on FileMaker Cloud. Don't build ahead of the roadmap phase gates without Greg's OK.
+Built by Greg with Claude Code and agentic-fm on his Mac (`/Users/gwins/Development/FileMaker/EliteFM`). Since 2026-12-04 Claude edits local copies of Elite_UI and Elite_Data through the Claris ADK (FileMaker Cloud blocks ADK schema access); the Cloud files are live and are never edited. Uploading the local copies back replaces the live files: strip the ADK components and re-encrypt first. Hosted on FileMaker Cloud. Don't build ahead of the roadmap phase gates without Greg's OK.
 
 **Priorities:** EliteFM and soft furnishings first. Bed survey on the backburner. Survey to FileMaker link: agree the design now, build later.
 
@@ -209,6 +209,7 @@ Also agreed: everything in cm (one decimal allowed), and Curtainwise CSV or Exce
 
 | Date | What changed |
 |---|---|
+| 2026-12-04 | EliteFM quote PDF built in the local files via the ADK: totals and "Kind regards" sign off (PDF only), T&Cs page, page 2+ header, footer with company details and page number, and `UI_Quote_SendPDF` (PDF to temp folder, mail draft to the contact). Greg to test; no button yet. |
 | 2026-12-03 | EliteFM: offline copy of the old system opened locally works with the ADK (read, SQL, schema edits). ADK components installed in that copy only; never upload it as live. Elite_UI and Elite_Data local copies need the encryption password and decrypting first, and local Elite_UI must be repointed from the Cloud Elite_Data. Gap list items numbered G1 to G47 for Greg's keep, improve or drop decisions. |
 | 2026-12-03 | EliteFM: old system (XML export of 2026-12-03) compared with the new files and the roadmap; gap list and Copy Quote checklist (from the old Requote script) in EliteFM Docs/OLD_SYSTEM_GAP_LIST.md. Uplift Note then Delivery Note (Greg, 2026-11-27) added to Roadmap Phase 4. ADK can't work on the Cloud hosted files; local copies via the Backups tab. |
 | 2026-11-13 | EliteFM quote PDF: headings print as section bands, line rows finished (quantity, alternatives, discounts), page 1 header built with a navy logo made from the cream file (EliteFM Docs/Elite_Name_Only_Navy.png), rep email left off the quote. Delivery address lookup and delivery method logged in the EliteFM Roadmap. Next: totals and sign off. |
