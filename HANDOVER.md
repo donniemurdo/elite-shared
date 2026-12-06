@@ -205,10 +205,13 @@ Also agreed: everything in cm (one decimal allowed), and Curtainwise CSV or Exce
 
 **EliteFM:** see [Docs/STATUS.md](https://github.com/donniemurdo/EliteFM/blob/main/Docs/STATUS.md) "Next session". Old system compared on 2026-12-03: [Docs/OLD_SYSTEM_GAP_LIST.md](https://github.com/donniemurdo/EliteFM/blob/main/Docs/OLD_SYSTEM_GAP_LIST.md). Greg to decide which old functions not on the roadmap to keep (suggested: needed for quote to invoice, parallel, retire), and the Copy Quote actions A to D in section 2 of that file. Elite_UI and Elite_Data XML exports still needed to confirm the new side (compared from the 2026-11-13 parse). Survey import is not on the EliteFM roadmap; no FileMaker survey tables before Greg's go ahead and the Phase 1 gate.
 
+**EliteFM customer products** (product directory for customers who reorder the same items, Greg 2026-12-06): proposal in EliteFM Docs/CUSTOMER_PRODUCTS_PROPOSAL.md on branch `claude/project-thread-f75akz`. Six decisions open (section 7). Nothing built; any build is coordinated with the threads editing the local files through ADK.
+
 ## 12. Change log
 
 | Date | What changed |
 |---|---|
+| 2026-12-06 | EliteFM: customer products proposal (saved quote lines with their fabric and colour rows for each customer, added back to quotes as normal lines so sales orders and the Phase 2 BOM need nothing extra). Waiting on Greg's six decisions. |
 | 2026-12-04 | EliteFM (local files): bug fixed where a Sent quote trapped the cursor in the delivery address picker (trigger script returned text, error 20), blocking status changes and Finish & Close. Back to Draft button added. Quote lines table rebuilt to Greg's approved mockup (columns, checks for missing supplier, cost, colour, markup, heading subtotals, Needs attention filter). Next: quote page makeover, mockup awaiting Greg's OK. |
 | 2026-12-04 | EliteFM (local files): customer delivery, quote side. One Delivery line per quote (method, carrier, service level, cost typed, markup typed), delivery arrangement on the quote, tick box merging supplier carriage into the printed delivery price. Sales rep drop down on the company card fixed (pointed at a deleted field). Queued: quote lines table redesign, proposal first. Tracking waits until after Phase 2. |
 | 2026-12-04 | EliteFM: customer delivery proposal written (EliteFM Docs/CUSTOMER_DELIVERY_PROPOSAL.md): Delivery line on the quote for the charge with markup, Deliveries and DeliveryLines for tracking part deliveries after Phase 2. Awaiting Greg's answers. Copy Quote now refuses to copy into a quote that is not Draft. |
