@@ -211,10 +211,13 @@ Also agreed: everything in cm (one decimal allowed), and Curtainwise CSV or Exce
 
 **EliteFM:** see [Docs/STATUS.md](https://github.com/donniemurdo/EliteFM/blob/main/Docs/STATUS.md) "Next session". Old system compared on 2026-12-03: [Docs/OLD_SYSTEM_GAP_LIST.md](https://github.com/donniemurdo/EliteFM/blob/main/Docs/OLD_SYSTEM_GAP_LIST.md). Greg to decide which old functions not on the roadmap to keep (suggested: needed for quote to invoice, parallel, retire), and the Copy Quote actions A to D in section 2 of that file. Elite_UI and Elite_Data XML exports still needed to confirm the new side (compared from the 2026-11-13 parse). Sales orders: Greg to answer section 7 of EliteFM Docs/SALES_ORDER_PROPOSAL.md (structure, payments tracking, block Back to Draft once ordered, commission tick, payment terms list). Survey import is not on the EliteFM roadmap; no FileMaker survey tables before Greg's go ahead and the Phase 1 gate.
 
+**EliteFM expired quotes (2026-12-07):** open decision for Greg: should a Sent quote with no Valid Until count as expired after N days sent (suggested 90)? Today it stays Current until marked lost. The same build must still be made on the Cloud files.
+
 ## 12. Change log
 
 | Date | What changed |
 |---|---|
+| 2026-12-07 | EliteFM expired quotes (local files, PR on EliteFM branch claude/project-thread-cjxe4d): Expired = Sent and Valid Until before today, computed only. Open quote stats count Sent and not expired. New Quotes to chase list (Current, Expired up to 60 days, older collapsed, Mark lost per row, no bulk clear). Details in EliteFM Docs/STATUS.md. Cloud files not changed. |
 | 2026-12-07 | EliteFM staff roles (local files): `Staff::Role` (Admin, Sales rep, View only) and an IsSalesRep tick, `STAFF_IsAdmin` function, Low markup check is admin only. Logins entered for Greg, Betsy, Jackie, Kirsti and Marni. Juliette (View only) and Suzi (Admin) added with first name only. Amen marked inactive. Open: Juliette and Suzi surnames and emails. |
 | 2026-12-07 | EliteFM delete rule (local files): anyone can soft delete, only Greg can hard delete. Option rows now soft delete. `STAFF_CanDelete` function added. Custom Staff privilege set with delete off created, no logins moved to it yet. Open: Staff set not yet tested as a real login. |
 | 2026-12-07 | EliteFM docs split to cut what threads read (EliteFM PR 3, merge after PR 2): Standards index 5 KB plus 13 topic files, STATUS 18 KB current plus 5 archive files, CLAUDE.md points to the index and says read less. Moves only; two superseded blocks removed and stale built/not built headings corrected. Conflicts listed for Greg in the thread. |
