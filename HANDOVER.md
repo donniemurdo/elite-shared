@@ -48,7 +48,7 @@ Survey apps (phones, offline first)  ->  FileMaker (sale and order)  ->  Xero (i
 [CLAUDE.md](https://github.com/donniemurdo/EliteFM/blob/main/CLAUDE.md),
 [Docs/STATUS.md](https://github.com/donniemurdo/EliteFM/blob/main/Docs/STATUS.md),
 [Docs/ROADMAP.md](https://github.com/donniemurdo/EliteFM/blob/main/Docs/ROADMAP.md),
-[Standards/FileMakerStandards.md](https://github.com/donniemurdo/EliteFM/blob/main/Standards/FileMakerStandards.md).
+[Standards/FileMakerStandards.md](https://github.com/donniemurdo/EliteFM/blob/main/Standards/FileMakerStandards.md) (since 2026-12-07 a short index; the standards are in `Standards/topics/`, older STATUS entries in `Docs/status-archive/`. Read the index, then grep or open only the file you need; never read them whole).
 Built by Greg with Claude Code and agentic-fm on his Mac (`/Users/gwins/Development/FileMaker/EliteFM`). Since 2026-12-04 Claude edits local copies of Elite_UI and Elite_Data through the Claris ADK (FileMaker Cloud blocks ADK schema access); the Cloud files are live and are never edited. Uploading the local copies back replaces the live files: strip the ADK components and re-encrypt first. Hosted on FileMaker Cloud. Don't build ahead of the roadmap phase gates without Greg's OK.
 
 **Priorities:** EliteFM and soft furnishings first. Bed survey on the backburner. Survey to FileMaker link: agree the design now, build later.
@@ -209,6 +209,7 @@ Also agreed: everything in cm (one decimal allowed), and Curtainwise CSV or Exce
 
 | Date | What changed |
 |---|---|
+| 2026-12-07 | EliteFM docs split to cut what threads read (EliteFM PR 3, merge after PR 2): Standards index 5 KB plus 13 topic files, STATUS 18 KB current plus 5 archive files, CLAUDE.md points to the index and says read less. Moves only; two superseded blocks removed and stale built/not built headings corrected. Conflicts listed for Greg in the thread. |
 | 2026-12-04 | EliteFM (local files): bug fixed where a Sent quote trapped the cursor in the delivery address picker (trigger script returned text, error 20), blocking status changes and Finish & Close. Back to Draft button added. Quote lines table rebuilt to Greg's approved mockup (columns, checks for missing supplier, cost, colour, markup, heading subtotals, Needs attention filter). Next: quote page makeover, mockup awaiting Greg's OK. |
 | 2026-12-04 | EliteFM (local files): customer delivery, quote side. One Delivery line per quote (method, carrier, service level, cost typed, markup typed), delivery arrangement on the quote, tick box merging supplier carriage into the printed delivery price. Sales rep drop down on the company card fixed (pointed at a deleted field). Queued: quote lines table redesign, proposal first. Tracking waits until after Phase 2. |
 | 2026-12-04 | EliteFM: customer delivery proposal written (EliteFM Docs/CUSTOMER_DELIVERY_PROPOSAL.md): Delivery line on the quote for the charge with markup, Deliveries and DeliveryLines for tracking part deliveries after Phase 2. Awaiting Greg's answers. Copy Quote now refuses to copy into a quote that is not Draft. |
