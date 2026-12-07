@@ -146,7 +146,7 @@ Built by Greg with Claude Code and agentic-fm on his Mac (`/Users/gwins/Developm
    * Excel (the blind maker) already takes Install Height and calculates Control Length: hanging height feeds Install Height, and our chain length becomes a check against theirs.
 5. Survey review: critical choices start blank (done in v14); next a shared warning rules file, survey locks after Measured; then the admin review screen with edits, warning clearance and Mark as checked. Steps A and B in [docs/survey-review-and-quoting.md](docs/survey-review-and-quoting.md) section 7. No FileMaker change.
 6. Later: FileMaker format Excel export (Greg supplies the format), cloud backup for the bed survey, Curtainwise column template, possibly an import of jobs from FileMaker (check the DDR first). Survey to FileMaker stage 0 (UUID survey ids, revision counter) fits here, see section 10.
-7. Claude AI (plan [docs/ai-plan.md](docs/ai-plan.md), 2026-12-07): after Greg's go ahead and infra item 8, build the Worker `/api/ai/extract` route, test on 10 real supplier PDFs, then the FileMaker review card. Nothing built yet.
+7. Claude AI (plan [docs/ai-plan.md](docs/ai-plan.md), 2026-12-07): after Greg's go ahead and infra item 8, build the Worker `/api/ai/extract` route, test on 10 real supplier PDFs and 5 large acknowledgements, then the FileMaker review card. Nothing built yet.
 
 ## 8. Rules
 
@@ -213,7 +213,7 @@ Also agreed: everything in cm (one decimal allowed), and Curtainwise CSV or Exce
 
 | Date | What changed |
 |---|---|
-| 2026-12-07 | Claude AI plan written ([docs/ai-plan.md](docs/ai-plan.md)): Anthropic API behind the elite-surveys Worker, key as a Worker secret, FileMaker via an Access service token, separate company account (no personal Claude history), supplier PDFs first, about £28 a month on Opus 5.5. Infra item 8 and open decisions added. Nothing built. |
+| 2026-12-07 | Claude AI plan written ([docs/ai-plan.md](docs/ai-plan.md)): Anthropic API behind the elite-surveys Worker, key as a Worker secret, FileMaker via an Access service token, separate company account (no personal Claude history), supplier PDFs first, then large supplier acknowledgements checked against the quote or order (Greg added), about £44 a month on Opus 5.5. Infra item 8 and open decisions added. Nothing built. |
 | 2026-12-04 | EliteFM (local files): bug fixed where a Sent quote trapped the cursor in the delivery address picker (trigger script returned text, error 20), blocking status changes and Finish & Close. Back to Draft button added. Quote lines table rebuilt to Greg's approved mockup (columns, checks for missing supplier, cost, colour, markup, heading subtotals, Needs attention filter). Next: quote page makeover, mockup awaiting Greg's OK. |
 | 2026-12-04 | EliteFM (local files): customer delivery, quote side. One Delivery line per quote (method, carrier, service level, cost typed, markup typed), delivery arrangement on the quote, tick box merging supplier carriage into the printed delivery price. Sales rep drop down on the company card fixed (pointed at a deleted field). Queued: quote lines table redesign, proposal first. Tracking waits until after Phase 2. |
 | 2026-12-04 | EliteFM: customer delivery proposal written (EliteFM Docs/CUSTOMER_DELIVERY_PROPOSAL.md): Delivery line on the quote for the charge with markup, Deliveries and DeliveryLines for tracking part deliveries after Phase 2. Awaiting Greg's answers. Copy Quote now refuses to copy into a quote that is not Draft. |
