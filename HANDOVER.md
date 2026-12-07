@@ -215,6 +215,8 @@ Also agreed: everything in cm (one decimal allowed), and Curtainwise CSV or Exce
 
 | Date | What changed |
 |---|---|
+| 2026-12-07 | EliteFM staff roles (local files): `Staff::Role` (Admin, Sales rep, View only) and an IsSalesRep tick, `STAFF_IsAdmin` function, Low markup check is admin only. Logins entered for Greg, Betsy, Jackie, Kirsti and Marni. Juliette (View only) and Suzi (Admin) added with first name only. Amen marked inactive. Open: Juliette and Suzi surnames and emails. |
+| 2026-12-07 | EliteFM delete rule (local files): anyone can soft delete, only Greg can hard delete. Option rows now soft delete. `STAFF_CanDelete` function added. Custom Staff privilege set with delete off created, no logins moved to it yet. Open: Staff set not yet tested as a real login. |
 | 2026-12-07 | EliteFM docs split to cut what threads read (EliteFM PR 3, merge after PR 2): Standards index 5 KB plus 13 topic files, STATUS 18 KB current plus 5 archive files, CLAUDE.md points to the index and says read less. Moves only; two superseded blocks removed and stale built/not built headings corrected. Conflicts listed for Greg in the thread. |
 | 2026-12-04 | Terms of Sale consolidated draft v2 written (22 clauses, overlaps and conflicts resolved, open figures listed). |
 | 2026-12-04 | Terms review extended: supplier terms cross check and Scots law section added to the Claude Doc, with clauses C13 to C15. |
