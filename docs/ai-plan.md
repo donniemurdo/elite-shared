@@ -69,8 +69,8 @@ Half that on Sonnet 5.5. Cloudflare cost stays inside the current plan. Billing 
 ## 7. Uses, in priority order
 
 1. **Supplier PDFs into draft lines.** Curtainwise quote and fabric metres PDFs first (matched by Q- number and Location), then other suppliers' quotes. Note: if Curtainwise can send its CSV or Excel export (open decision 1 in HANDOVER section 11), that import needs no AI and is more reliable; AI then covers the suppliers who only send PDFs.
-3. **Supplier price lists** (PDF or Excel) into proposed cost changes, shown as old against new for a person to accept.
 2. **Large supplier acknowledgements checked** (Greg, 2026-12-07). The acknowledgement PDF is compared line by line with what we ordered and a difference list comes back: missing or extra lines, quantity, price, product or fabric code, colour, size, delivery date, carriage. Matching lines are just counted; only differences are listed, each with its page number so the office can check it in the PDF. Until the Purchasing section exists, the comparison is against the supplier's lines on the quote (or sales order); once POs exist, against the PO. Size: one request takes up to 600 pages or 32 MB; anything bigger is split by the Worker into parts and the results joined. A 30 page acknowledgement costs about 40p on Opus 5.5. The Worker does the arithmetic checks itself (line totals, document total) rather than trusting the AI.
+3. **Supplier price lists** (PDF or Excel) into proposed cost changes, shown as old against new for a person to accept.
 4. **Customer email to draft quote:** paste an enquiry, get draft lines from saved products and past quotes.
 5. **Chasing drafts** for quotes, overdue POs and unpaid proformas from the needs attention lists. Drafts only; a person sends.
 6. **Survey app:** tidy measurer notes, flag measurements that look wrong. Online only.
