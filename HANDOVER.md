@@ -75,7 +75,7 @@ Built by Greg with Claude Code and agentic-fm on his Mac (`/Users/gwins/Developm
 
 **Login**
 * Cloudflare Access with Microsoft Entra (M365). The Worker also verifies the Access token itself and fails closed.
-* `wrangler.jsonc`: `TEAM_DOMAIN`, `POLICY_AUD` (one or more Access app audience tags, comma separated), `ALLOWED_DOMAIN` (elitecontractfurniture.co.uk), `ADMINS` (greg), `OFFICE` (amen, betsy, greg).
+* `wrangler.jsonc`: `TEAM_DOMAIN`, `POLICY_AUD` (one or more Access app audience tags, comma separated), `ALLOWED_DOMAIN` (elitecontractfurniture.co.uk), `ADMINS` (greg), `OFFICE` (betsy, greg; Amen removed 2026-12-07).
 * Staff already signed in to M365 get in without a prompt (expected).
 * Live since v14 (PR #3 carried in PR #4): `ADMINS` and `OFFICE` see every job and use `/admin/`. Everyone else sees only jobs where they are measurer or fitter (no change history), can only change status on those, can only open the survey for those, and is sent away from `/admin/`. Only `ADMINS` edits the people list at `/admin/people.html`; office reads it for the job form dropdowns. Someone outside the company domain gets in only while Active in the people list (and only if Access lets them in); they cannot open `/beds/` or bed backups.
 
@@ -209,6 +209,7 @@ Also agreed: everything in cm (one decimal allowed), and Curtainwise CSV or Exce
 
 | Date | What changed |
 |---|---|
+| 2026-12-07 | Amen has left: removed from `OFFICE` in the soft furnishings Worker and deployed (version 91e384b5, [PR #10](https://github.com/donniemurdo/elite-softfurnishing-survey/pull/10) to bring main in line). She was not in the people list or named in the Cloudflare Access policy (the policy is by email domain). Her old email still passes the domain rule, so remove her mailbox or account in Microsoft 365 to end her sign in. Her name stays on historic records. |
 | 2026-12-04 | EliteFM (local files): bug fixed where a Sent quote trapped the cursor in the delivery address picker (trigger script returned text, error 20), blocking status changes and Finish & Close. Back to Draft button added. Quote lines table rebuilt to Greg's approved mockup (columns, checks for missing supplier, cost, colour, markup, heading subtotals, Needs attention filter). Next: quote page makeover, mockup awaiting Greg's OK. |
 | 2026-12-04 | EliteFM (local files): customer delivery, quote side. One Delivery line per quote (method, carrier, service level, cost typed, markup typed), delivery arrangement on the quote, tick box merging supplier carriage into the printed delivery price. Sales rep drop down on the company card fixed (pointed at a deleted field). Queued: quote lines table redesign, proposal first. Tracking waits until after Phase 2. |
 | 2026-12-04 | EliteFM: customer delivery proposal written (EliteFM Docs/CUSTOMER_DELIVERY_PROPOSAL.md): Delivery line on the quote for the charge with markup, Deliveries and DeliveryLines for tracking part deliveries after Phase 2. Awaiting Greg's answers. Copy Quote now refuses to copy into a quote that is not Draft. |
