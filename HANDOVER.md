@@ -48,7 +48,7 @@ Survey apps (phones, offline first)  ->  FileMaker (sale and order)  ->  Xero (i
 [CLAUDE.md](https://github.com/donniemurdo/EliteFM/blob/main/CLAUDE.md),
 [Docs/STATUS.md](https://github.com/donniemurdo/EliteFM/blob/main/Docs/STATUS.md),
 [Docs/ROADMAP.md](https://github.com/donniemurdo/EliteFM/blob/main/Docs/ROADMAP.md),
-[Standards/FileMakerStandards.md](https://github.com/donniemurdo/EliteFM/blob/main/Standards/FileMakerStandards.md).
+[Standards/FileMakerStandards.md](https://github.com/donniemurdo/EliteFM/blob/main/Standards/FileMakerStandards.md) (since 2026-12-07 a short index; the standards are in `Standards/topics/`, older STATUS entries in `Docs/status-archive/`. Read the index, then grep or open only the file you need; never read them whole).
 Built by Greg with Claude Code and agentic-fm on his Mac (`/Users/gwins/Development/FileMaker/EliteFM`). Since 2026-12-04 Claude edits local copies of Elite_UI and Elite_Data through the Claris ADK (FileMaker Cloud blocks ADK schema access); the Cloud files are live and are never edited. Uploading the local copies back replaces the live files: strip the ADK components and re-encrypt first. Hosted on FileMaker Cloud. Don't build ahead of the roadmap phase gates without Greg's OK.
 
 **Priorities:** EliteFM and soft furnishings first. Bed survey on the backburner. Survey to FileMaker link: agree the design now, build later.
@@ -215,6 +215,7 @@ Also agreed: everything in cm (one decimal allowed), and Curtainwise CSV or Exce
 
 | Date | What changed |
 |---|---|
+| 2026-12-07 | EliteFM docs split to cut what threads read (EliteFM PR 3, merge after PR 2): Standards index 5 KB plus 13 topic files, STATUS 18 KB current plus 5 archive files, CLAUDE.md points to the index and says read less. Moves only; two superseded blocks removed and stale built/not built headings corrected. Conflicts listed for Greg in the thread. |
 | 2026-12-04 | Terms of Sale consolidated draft v2 written (22 clauses, overlaps and conflicts resolved, open figures listed). |
 | 2026-12-04 | Terms review extended: supplier terms cross check and Scots law section added to the Claude Doc, with clauses C13 to C15. |
 | 2026-12-04 | Terms and conditions and refunds policy reviewed (Claude Doc linked in section 11): recommended changes and suggested wording, 8 decisions for Greg, solicitor to check. Website not changed. |
