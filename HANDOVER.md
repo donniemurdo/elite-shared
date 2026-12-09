@@ -172,6 +172,7 @@ Built by Greg with Claude Code and agentic-fm on his Mac (`/Users/gwins/Developm
 | 6 | Optional: Google Places key for address lookup (`npx wrangler secret put GOOGLE_MAPS_KEY`). | Greg | Open, optional |
 | 7 | Measurers see only their own jobs (Greg, 2026-10-23): built in PR #3, live with the combined UI release. Still unanswered: import jobs from FileMaker? | Greg | Open |
 | 8 | Claude AI: company Anthropic Console account (company mailbox, not Greg's own Claude login), $50 credit, $75 monthly limit, workspace "Elite apps", key `elite-surveys-worker` put straight into Worker secret `ANTHROPIC_API_KEY`. Steps in [docs/ai-plan.md](docs/ai-plan.md) section 8. | Greg | Open |
+| 9 | Quote reminders into Outlook (Greg chose Graph via Worker, 2026-12-09): Entra app with `Calendars.ReadWrite`, scoped to the rep mailboxes, Worker secrets and vars, and an Access service token for `/api/calendar` only. Worker code written, not deployed. Steps in [docs/calendar-graph-setup.md](docs/calendar-graph-setup.md). | Greg (Entra, Access), Claude (deploy, FileMaker) | Open, waiting on Greg |
 
 ## 10. Known issues and gotchas
 
@@ -217,6 +218,7 @@ Also agreed: everything in cm (one decimal allowed), and Curtainwise CSV or Exce
 
 | Date | What changed |
 |---|---|
+| 2026-12-09 | Quote follow up reminders (EliteFM PR 20): first built as an .ics from FileMaker (local files, 09:00 event, chase date Valid Until minus 7 or sent plus 83, Saturday to Friday, Sunday to Monday). The .ics opened in Apple Calendar, so Greg chose Graph via the Worker. Worker route `/api/calendar/reminders` and `src/calendar.js` written and tested with a fake Graph (survey repo branch claude/project-thread-em4d3w), not deployed. Setup in docs/calendar-graph-setup.md; FileMaker switch to Insert from URL waits on that. |
 | 2026-12-08 | EliteFM GitHub synced: PR 14 merged every open docs PR and thread branch into main (STATUS and inventory entries all kept; old budget split text from branch qk1wle dropped in favour of the current Groups proposal), PR 15 added the two Mac only STATUS commits (2166b6c, acff3d7). Branches kept. Open: Mac commit 6d67d75 (tick button position, includes XML/261208/Elite_UI.xml about 245k lines) not pushed yet, waiting for Greg to say whether the XML goes in git. Local branch claude/docs-status-ui-standards on the Mac is stale, ignore it. |
 | 2026-12-07 | EliteFM expired quotes (local files, PR on EliteFM branch claude/project-thread-cjxe4d): Expired = Sent and Valid Until before today, computed only. Open quote stats count Sent and not expired. New Quotes to chase list (Current, Expired up to 60 days, older collapsed, Mark lost per row, no bulk clear). Details in EliteFM Docs/STATUS.md. Cloud files not changed. |
 | 2026-12-07 | EliteFM staff roles (local files): `Staff::Role` (Admin, Sales rep, View only) and an IsSalesRep tick, `STAFF_IsAdmin` function, Low markup check is admin only. Logins entered for Greg, Betsy, Jackie, Kirsti and Marni. Juliette (View only) and Suzi (Admin) added with first name only. Amen marked inactive. Open: Juliette and Suzi surnames and emails. |
