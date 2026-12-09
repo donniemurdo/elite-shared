@@ -7,7 +7,7 @@ EliteFM asks the Worker to put a follow up event in the sales rep's own Outlook 
 
 ## Steps
 1. **Entra app registration** (Entra admin centre, App registrations, "EliteFM calendar"). Single tenant. No redirect URI. Create a client secret (24 months, diary the expiry). **Do not grant Calendars.ReadWrite in Entra.** With RBAC for Applications the permission is granted in Exchange, scoped to the reps. An Entra grant is organisation wide and is added to the Exchange one, so it cancels the scope. If it was already granted, remove it (API permissions, remove, or revoke consent).
-2. **Scope it to the reps** (Exchange Online PowerShell, Organization Management role). Group: a mail enabled security group "EliteFM reps" (direct members only, no nested groups): betsy, greg, jackie, kirsti (simplyelite.co.uk) and marni (elitecontractfurniture.co.uk).
+2. **Scope it to the reps** (Exchange Online PowerShell, Organization Management role). Group: a mail enabled security group "EliteFM reps" (direct members only, no nested groups): betsy, greg, jackie, kirsti and marni, all @elitecontractfurniture.co.uk (the FileMaker logins for some use the older simplyelite.co.uk addresses, but the mailboxes are elitecontractfurniture.co.uk, so FileMaker must send the mailbox address).
    ```
    Connect-ExchangeOnline
    $dn = (Get-Group "EliteFM reps").DistinguishedName
