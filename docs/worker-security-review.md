@@ -2,6 +2,10 @@
 
 Date: 2026-12-09. Scope: `src/worker.js` and `src/calendar.js` in elite-softfurnishing-survey, main at 0a257fc, plus `wrangler.jsonc` and a spot check of the admin pages. Read only: no code or Cloudflare settings were changed. Live Cloudflare settings (Access policies, WAF rules, cookie attributes) were not inspected, so items that depend on them are marked "verify".
 
+## Status (2026-12-09)
+
+Fixed and deployed (survey repo PR 13, Worker version 22958687): finding 2 (calendar only touches Quote chase events, plus no internal error text), finding 3 (Origin and Sec-Fetch-Site check, JSON required), finding 9 headers (CSP, X-Frame-Options, HSTS; the `innerHTML` audit is still open). Checked with a headless browser that the survey, admin, people and bed pages load with the CSP and no violations. Finding 1 needs Greg in Cloudflare (infra item 9 in HANDOVER.md): the API token cannot read service tokens or edit rate limit rules. Findings 4 to 8 open.
+
 ## Answer for Greg
 
 No critical or high findings in the code. The design is sound: every request is checked at Cloudflare Access first, then the Worker validates the Access token itself (signature, expiry, issuer, audience) and refuses everything if settings are missing. The workers.dev and preview addresses are off, so the custom domain is the only way in. The weak points are medium and low: a few hardening gaps, and the calendar service token being broader than it needs to be.
