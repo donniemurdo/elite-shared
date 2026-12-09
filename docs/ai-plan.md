@@ -5,7 +5,7 @@ Written 7 December 2026. Plan only, nothing built. Prices checked the same day o
 ## 1. In short
 
 * One company Anthropic API account, separate from Greg's own Claude account. No chat history, memory or projects from claude.ai are used or visible.
-* The API key lives only in the existing Cloudflare Worker `elite-surveys`. FileMaker and the survey apps call the Worker, never Anthropic directly.
+* The API key lives only in the existing Cloudflare Worker `elite-apps`. FileMaker and the survey apps call the Worker, never Anthropic directly.
 * First job: read supplier PDFs and return draft lines for a person to check. Nothing is saved or sent without a person confirming it.
 * Expected cost: about £30 to £60 a month at the volumes in section 6, with a hard spend limit set in the Anthropic account.
 
@@ -35,7 +35,7 @@ Survey app / admin (staff login) ---->       |
 
 ## 4. Security
 
-* **API key:** Worker secret `ANTHROPIC_API_KEY`. Greg adds it himself in the Cloudflare dashboard (Workers, elite-surveys, Settings, Variables and Secrets) or with `npx wrangler secret put ANTHROPIC_API_KEY`. Never pasted into chat, notes or commits.
+* **API key:** Worker secret `ANTHROPIC_API_KEY`. Greg adds it himself in the Cloudflare dashboard (Workers, elite-apps, Settings, Variables and Secrets) or with `npx wrangler secret put ANTHROPIC_API_KEY`. Never pasted into chat, notes or commits.
 * **Staff:** survey app and admin already sit behind Microsoft login (Cloudflare Access). AI routes reuse it; office and admin only to start.
 * **FileMaker:** a Cloudflare Access service token named FileMaker, with a Service Auth policy limited to `/api/fm/*` and `/api/ai/*` (the same token planned in [survey-to-filemaker.md](survey-to-filemaker.md)). The Worker today accepts only tokens with an email, so it needs a small change to accept this service token by its Client ID on those paths only. Client ID and Secret are kept in a FileMaker settings field that only Full Access can see.
 * **Cost guard:** monthly spend limit in the Console, plus a daily request cap per user in the Worker.
