@@ -132,6 +132,8 @@ Built by Greg with Claude Code and agentic-fm on his Mac (`/Users/gwins/Developm
 
 * Release v18 ([PR #8](https://github.com/donniemurdo/elite-softfurnishing-survey/pull/8), deployed 2026-10-26 18:03 UK, version d0bc02b2): fixes from the first day of testing. Choice buttons (control side and others) fixed: their `wrap` class clashed with the page `.wrap`. Ceiling drops take off a track deduction by heading (wave and pinch pleat 3 cm, pencil 1 cm, other headings 0, editable in Settings), separate from the floor gap. "Flooring not fitted yet" on to floor drops, flagged as needing completion until a flooring thickness is entered. Window and wall puts the calculated rail or pole size into Rail or pole width; a different size already there is kept with a warning. Admin job form shows the saved survey summary and Open full survey (phone app read only at `/?review=<job>`). Teams cards for measured, fitted, reopened, on hold. Two people on one job merge instead of last save wins. Mark as measured or fitted backs up first. Excel shows each deduction and a "How the drop was worked out" column. A room number that appears twice (merge or keyed twice) is an issue on the Check screen, admin summary and Teams count, and flagged on every line of the office Excel so it is not ordered twice. New tests `t18.mjs`, `t18w.mjs`.
 
+* EliteFM lists (2026-12-11, local files only): Companies, Suppliers, Products and Fabrics have one Filter button (Companies: Type and Status), code and name with pills below, row shading and dividers on all browse lists. Branch umhygi in EliteFM, no PR yet.
+
 ## 7. To do next (in this order unless Greg says otherwise)
 
 1. v18 is live (2026-10-26 18:03 UK). Greg checks it on 2026-10-27 before v19 goes out: a Measured card in Measure & Fit, Hotel Du Vin on the admin page (its copy is from v17, so the summary shows once David saves again on v18). Ceiling drops on existing surveys read shorter by the track deduction.
@@ -149,6 +151,8 @@ Built by Greg with Claude Code and agentic-fm on his Mac (`/Users/gwins/Developm
 5. Survey review: critical choices start blank (done in v14); next a shared warning rules file, survey locks after Measured; then the admin review screen with edits, warning clearance and Mark as checked. Steps A and B in [docs/survey-review-and-quoting.md](docs/survey-review-and-quoting.md) section 7. No FileMaker change.
 6. Later: FileMaker format Excel export (Greg supplies the format), cloud backup for the bed survey, Curtainwise column template, possibly an import of jobs from FileMaker (check the DDR first). Survey to FileMaker stage 0 (UUID survey ids, revision counter) fits here, see section 10.
 7. Claude AI (plan [docs/ai-plan.md](docs/ai-plan.md), 2026-12-07): after Greg's go ahead and infra item 8, build the Worker `/api/ai/extract` route, test on 10 real supplier PDFs and 5 large acknowledgements, then the FileMaker review card. Nothing built yet.
+
+EliteFM lists: Greg clicks through the new Filter and rows, joins code and name with a colon on one line (requested 2026-12-11), then PR and merge.
 
 ## 8. Rules
 
@@ -229,6 +233,8 @@ Also agreed: everything in cm (one decimal allowed), and Curtainwise CSV or Exce
 
 **EliteFM Send SOC checks (2026-12-10, local files, branch `claude/project-thread-y47qvd` in EliteFM):** Send SOC is a hard stop with a list of what is missing: Delivery line with method and cost (or Customer collects, or uplift); TBC fabric only after Betsy or Greg OK it (per staff flag, logged in SalesHistory); sale still flagged Ex works carriage to be confirmed (Carriage confirmed button clears it; a Delivery line with method and cost on an ex works sale raises a warning). "Order without SOC" removed: POs only after SOC sent, TBC lines may then be on POs. Once a PO is sent the sale locks; Admin only Reopen with warning, red "Changed after PO" pill compares edits to POs. Tested by script only, Greg has not checked on screen. Open: no PO Send button yet so the lock cannot trigger in practice; restore of deleted lines and undo split not blocked by the lock; red pill not on PO page; TBC fabrics of the same range from different sales merge into one PO line (suggest keep separate); Copy Quote does not copy the ex works flag (known gap). Internal notes (sale Delivery tab, and per line) stay editable on a locked sale, logged in SalesHistory, no Changed flag, never on SOC or PO PDFs. Locked sale also blocks restoring a deleted line and undoing a split. Copy Quote works on any status (copy starts Draft), now copies ex works, description, customer notes (same customer only), carriage choices, adds a Copied from history note; leaves out internal notes, colour/highlight, customer reference, dates, history, group, PO and tracking. Open: Greg to confirm copy extras (remove discounts and change rep for a different customer, discontinued warning); Cost changed price flag (blocks sending quote until each flag Updated or Kept) is a separate thread; TBC fabric must stay off fabric POs until confirmed (PO thread); Changed after PO pill on PO pages (PO thread).
 
+Open (EliteFM lists): Filter pop up not seen live; Payment chase and Groups not viewed. Test quotes Q-020190 to Q-020198 have blank status and date 30/01/0001.
+
 ## 12. Change log
 
 | Date | What changed |
@@ -288,3 +294,4 @@ Also agreed: everything in cm (one decimal allowed), and Curtainwise CSV or Exce
 | 2026-10-23 | Brand settled: the brand PDFs and the shared design file win over the old app colours and fonts. |
 | 2026-10-23 | Survey apps pushed to GitHub. Cloud deploy access checked. Design file and survey to FileMaker design drafted. This note created, then merged with Greg's handover from the previous chat. |
 | 2026-12-10 | EliteFM header buttons restyled (local Elite_UI, EliteFM docs branch claude/project-thread-3o2hip): Header Button Secondary now slate fill with light border (old border matched the navy bar); new Header Button Primary (white fill, navy text) for the one main action per header. Open: Greg's on screen check, Send SOC as main button on the sales order card, merge docs branch. |
+| 2026-12-11 | EliteFM lists: one Filter button, code and name with pills below, row shading and dividers (local only). New global UIGlobal::g_ListType. |
