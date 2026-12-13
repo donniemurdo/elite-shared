@@ -134,6 +134,8 @@ Built by Greg with Claude Code and agentic-fm on his Mac (`/Users/gwins/Developm
 
 * EliteFM lists (2026-12-11, local files only): Companies, Suppliers, Products and Fabrics have one Filter button (Companies: Type and Status), code and name with pills below, row shading and dividers on all browse lists. Branch umhygi in EliteFM, no PR yet.
 
+* EliteFM company groups and sites (2026-12-13, local files only): blocks 1 and 2 and Home search built and tested. Company groups list and page (H- numbers), sites linked to a group, head office contacts offered on a site's quotes, who pays per site, search and Deleted items. EliteFM branch `claude/project-thread-5xtztk`, no PR yet. Click paths and tests in EliteFM Docs/STATUS.md.
+
 ## 7. To do next (in this order unless Greg says otherwise)
 
 1. v18 is live (2026-10-26 18:03 UK). Greg checks it on 2026-10-27 before v19 goes out: a Measured card in Measure & Fit, Hotel Du Vin on the admin page (its copy is from v17, so the summary shows once David saves again on v18). Ceiling drops on existing surveys read shorter by the track deduction.
@@ -153,6 +155,8 @@ Built by Greg with Claude Code and agentic-fm on his Mac (`/Users/gwins/Developm
 7. Claude AI (plan [docs/ai-plan.md](docs/ai-plan.md), 2026-12-07): after Greg's go ahead and infra item 8, build the Worker `/api/ai/extract` route, test on 10 real supplier PDFs and 5 large acknowledgements, then the FileMaker review card. Nothing built yet.
 
 EliteFM lists: Greg clicks through the new Filter and rows, joins code and name with a colon on one line (requested 2026-12-11), then PR and merge.
+
+EliteFM company groups: Greg clicks through (list in EliteFM Docs/STATUS.md), then PR and merge. After that block 4 (quotes and sales use the head office terms), KPI rollups with the Sales overview, and the import split tool.
 
 ## 8. Rules
 
@@ -238,6 +242,8 @@ Also agreed: everything in cm (one decimal allowed), and Curtainwise CSV or Exce
 **EliteFM central warnings and oversight (2026-12-11, proposal only, EliteFM PR 59, `Docs/WARNINGS_PROPOSAL.md`):** Greg wants one helicopter view because humans miss things, with internal alerts in Teams. Proposal: a stored warning register (WarningTypes, Warnings, WarningLog, WARN_Sync scripts) feeding a Home Needs attention panel, a `UI_Attention` list that the Sales overview needs attention panels become views of, the Worker hosted wall TV page (FileMaker pushes a snapshot every 5 minutes, stale banner) and Teams (Workflows webhook cards, 08:30 digest, escalation chat for Betsy and Greg, hourly cap). Inventory of about 55 warning types across current proposals. Nothing built. Greg 2026-12-11: register agreed, Office alerts channel agreed, Worker posts to Teams, wall TV shows references and counts only (no customer names or values) with detail on an Admin desk FileMaker screen, TV push only on change plus 15 minute heartbeat, hourly cap must roll overflow into one summary card and never drop items. New: price list notices to the Supplier updates channel (effective dated supplier prices, rep tagged with their quotes and customers). Also agreed 2026-12-11: SOC sent is the order date (quotes before it can be repriced when a price list arrives); rep chooses current or new price at pick time; PDF line only on old price; wall screens show full data by default with an Admin Home privacy button that sends a redacted snapshot; three wall screens recommended (Plan, Supply, Control) replacing Betsy's whiteboards, 4K 55 inch signage displays driven by one computer with three outputs; holiday stays in Microsoft; AI price list matching to be designed in its own thread. Settled 2026-12-11: Furniture makers panel on the Supply screen, no evening auto hide (screens switched off at night, lost feed still drops to hidden), costs and margin never on the wall, privacy button Admin only. Screens are side by side so one computer with three 4K outputs drives all three. Open: question 15 and the rest of section 11, and Greg must create the new Teams destinations (Workflow URLs go in as Worker secrets) once agreed. Teams direct messages from the app are not planned (app only Graph cannot send chat messages, to verify).
 Open (EliteFM lists): Filter pop up not seen live; Payment chase and Groups not viewed. Test quotes Q-020190 to Q-020198 have blank status and date 30/01/0001.
 
+Open (EliteFM company groups, 2026-12-13): should the empty list message sit under the headings on every list, as it now does on Company groups? Existing quotes and sales have no "who pays" filled in. No list of lead sources yet. Keep the SearchTypes, NavItems and HelpTopics rows at go live.
+
 ## 12. Change log
 
 | Date | What changed |
@@ -304,6 +310,7 @@ Open (EliteFM lists): Filter pop up not seen live; Payment chase and Groups not 
 | 2026-12-11 | All EliteFM browse lists use one row look (Number: Name, pills below). Local only, EliteFM branch umhygi pushed, no PR yet. Greg to click through. |
 | 2026-12-11 | GitHub sync (evening): merged EliteFM PRs 64 to 70 (order changes docs and first blocks, order changes Teams routing, go live decisions D9 D10, price list proposal, COM FR checks and menu, price list block 1) and elite-shared PR 28; softfurnishing survey PR 16 merged (orders@ added to PO_MAILBOXES, already live). STATUS.md conflicts resolved by keeping every entry. No open PRs in any of the four repos. Merged branches could not be deleted from the cloud session (GitHub proxy blocks branch deletion); about 55 merged or empty branches remain, Greg or a Mac session to clear. XML not touched. |
 | 2026-12-13 | EliteFM docs sync: PR 71 merged 14 branches of build notes into main (see Open after GitHub sync). |
+| 2026-12-13 | EliteFM company groups and sites: blocks 1 and 2 and Home search built in the local files (Cloud and Worker not touched). |
 
 **Stock take build plan (2026-12-10):** EliteFM Docs/STOCK_TAKE_BUILD_PLAN.md ([PR 49](https://github.com/donniemurdo/EliteFM/pull/49)). Planning only, no local file touched. Build queued after item 5 of the local file queue (list screens, Home redesign, price flags block 2, COM FR certificates, PO acknowledgement and chasing); Wall TV and Sales overview wait until 2026-12-11. Phases: schema, snapshot script, take page, adjustments and export, scheduled run, dry run. Scheduled run spike (desk research): FileMaker Cloud supports script schedules but in UTC, so plan is a daily 22:00 UTC schedule where the script checks the UK date is a quarter end; schedule runs as the creator's Claris ID (Greg). Still to confirm on the real Cloud plan at phase 5.
 
