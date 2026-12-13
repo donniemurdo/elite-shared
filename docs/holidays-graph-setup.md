@@ -1,6 +1,6 @@
 # Staff holidays on the Team calendar: setup and FileMaker spec (Greg, 2026-12-13)
 
-Approved by Greg 2026-12-13. Source: HR SharePoint site, `HR/Holidays/Holiday_Tracker.xlsx`, sheet Requests (filled by Power Automate, approved by Betsy). Holiday stays in Microsoft. The Worker shows only who is off.
+Approved by Greg 2026-12-13. Source: HR SharePoint site https://elitebedding.sharepoint.com/sites/HR, Documents library `Holidays/Holiday_Tracker.xlsx`, sheet Requests, table `LeaveLog` (filled by Power Automate, approved by Betsy). Holiday stays in Microsoft. The Worker shows only who is off.
 
 ## What the Worker does
 `GET /api/calendar/holidays` (optional `from` and `to`, YYYY-MM-DD; `refresh=1` forces a re read, at most every 5 minutes). Same Access service token as the reminders (the existing Access app on /api/calendar already covers it, no Access change). Returns:
@@ -13,7 +13,7 @@ Approved by Greg 2026-12-13. Source: HR SharePoint site, `HR/Holidays/Holiday_Tr
 * Half applies to a single day request flagged half day (column with Half, AM or PM, or Days = 0.5). Multi day requests are Off for every day.
 * First name only, taken from the name or email column.
 * A copy is kept in R2 (key `holidays/cache.json`). A nightly cron (03:00 UTC) refreshes it. If Microsoft cannot be reached, the last copy is served with `"stale": true`.
-* Column headings are matched loosely: name, employee or email; start or from; end or to; status or approved; optional half; optional days. If the real headings differ, tell Claude and the matching is adjusted.
+* Reads table LeaveLog. Uses Employee (first name), Start date, End date, Half day, Days and Status (only Approved). Request ID, Leave type, Email, Notes and the rest are never used. Days override is ignored.
 
 ## Steps for Greg (Claude cannot do these)
 1. **Entra** (App registrations, "EliteFM calendar", AppId 84fa15f3-b3f9-4a2f-b9e8-a6c5f394a24a): API permissions, Add a permission, Microsoft Graph, Application permissions, **Sites.Selected** only. Grant admin consent. This gives no access to any site until step 2. Do not add Sites.Read.All.
@@ -23,10 +23,10 @@ Approved by Greg 2026-12-13. Source: HR SharePoint site, `HR/Holidays/Holiday_Tr
    Grant-PnPAzureADAppSitePermission -AppId 84fa15f3-b3f9-4a2f-b9e8-a6c5f394a24a -DisplayName "EliteFM calendar" -Site https://<tenant>.sharepoint.com/sites/<HR site> -Permissions Read
    ```
    Read, not Write.
-3. **Tell Claude the HR site address** (the part after https://, for example `<tenant>.sharepoint.com:/sites/<HR site>`), and the exact path of the file inside the site's Documents library if it differs from `HR/Holidays/Holiday_Tracker.xlsx`. Claude sets `HR_SITE` and `HR_FILE` in wrangler.jsonc and deploys.
+3. **Tell Claude both are done.** Config is already set in wrangler.jsonc (`HR_SITE` elitebedding.sharepoint.com:/sites/HR, `HR_FILE` Holidays/Holiday_Tracker.xlsx, `HR_TABLE` LeaveLog). Claude then deploys.
 4. Allow up to an hour for the grant to apply, then test: `GET /api/calendar/holidays?refresh=1` with the service token headers.
 
-Nothing is deployed until step 3.
+Nothing is deployed until step 3. The `<tenant>` in the PnP commands is `elitebedding`, site `https://elitebedding.sharepoint.com/sites/HR`.
 
 ## FileMaker side (for the local files thread, after the calendar redesign)
 * Script `CAL_PullHolidays`: Insert from URL, GET `https://measure.elitecontractfurniture.co.uk/api/calendar/holidays?from=<first visible day>&to=<last visible day>&refresh=0`, headers `CF-Access-Client-Id` and `CF-Access-Client-Secret` from the same admin only AppSettings fields the reminders use. No body, no cURL secrets in the script.
