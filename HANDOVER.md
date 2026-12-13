@@ -1,6 +1,6 @@
 # Elite Apps and Systems: handover note
 
-Last updated: 10 December 2026.
+Last updated: 13 December 2026.
 
 Read this before starting any piece of work. At the end of each piece of work, update the Done, To do, Infrastructure and Open sections, add a line to the change log, and change the existing line rather than adding a competing one. Where this note and a repo disagree, the repo wins; fix the note.
 
@@ -134,6 +134,8 @@ Built by Greg with Claude Code and agentic-fm on his Mac (`/Users/gwins/Developm
 
 * EliteFM lists (2026-12-11, local files only): Companies, Suppliers, Products and Fabrics have one Filter button (Companies: Type and Status), code and name with pills below, row shading and dividers on all browse lists. Branch umhygi in EliteFM, no PR yet.
 
+* EliteFM saved products blocks 1 to 3 (2026-12-06 to 08, local files only): shared library, customer links and packs; Save as and Update saved product on a quote line; Below last order and Differs on quote checks with a message on Finish & Close; "+ Saved products" on a Draft quote. Docs in EliteFM main.
+
 ## 7. To do next (in this order unless Greg says otherwise)
 
 1. v18 is live (2026-10-26 18:03 UK). Greg checks it on 2026-10-27 before v19 goes out: a Measured card in Measure & Fit, Hotel Du Vin on the admin page (its copy is from v17, so the summary shows once David saves again on v18). Ceiling drops on existing surveys read shorter by the track deduction.
@@ -151,6 +153,8 @@ Built by Greg with Claude Code and agentic-fm on his Mac (`/Users/gwins/Developm
 5. Survey review: critical choices start blank (done in v14); next a shared warning rules file, survey locks after Measured; then the admin review screen with edits, warning clearance and Mark as checked. Steps A and B in [docs/survey-review-and-quoting.md](docs/survey-review-and-quoting.md) section 7. No FileMaker change.
 6. Later: FileMaker format Excel export (Greg supplies the format), cloud backup for the bed survey, Curtainwise column template, possibly an import of jobs from FileMaker (check the DDR first). Survey to FileMaker stage 0 (UUID survey ids, revision counter) fits here, see section 10.
 7. Claude AI (plan [docs/ai-plan.md](docs/ai-plan.md), 2026-12-07): after Greg's go ahead and infra item 8, build the Worker `/api/ai/extract` route, test on 10 real supplier PDFs and 5 large acknowledgements, then the FileMaker review card. Nothing built yet.
+
+EliteFM saved products blocks 4 to 6, when the local files are free: delivery charge on saved addresses; company page tab, library list, edit cards and save lines as a pack; wider picker search; From stock tick and Deliveries to arrange list; Meallmore bedroom set.
 
 EliteFM lists: Greg clicks through the new Filter and rows, joins code and name with a colon on one line (requested 2026-12-11), then PR and merge.
 
@@ -225,7 +229,7 @@ Also agreed: everything in cm (one decimal allowed), and Curtainwise CSV or Exce
 
 **EliteFM expired quotes (2026-12-07):** open decision for Greg: should a Sent quote with no Valid Until count as expired after N days sent (suggested 90)? Today it stays Current until marked lost. The same build must still be made on the Cloud files.
 
-**EliteFM saved products and sales packs** (Greg 2026-12-06): proposal v2 in EliteFM Docs/CUSTOMER_PRODUCTS_PROPOSAL.md on branch `claude/project-thread-f75akz`. Agreed: shared product table usable by several customers, sales packs (Meallmore bedroom set), carriage charge set by delivery address, no customer product codes. Greg OK'd the build 2026-12-06 with the recommended options. Block 1 (data) built in the local files 2026-12-06; blocks 2 to 6 wait for the sales order thread to finish its turn in the same files. New tables have default privilege set access: check before go live.
+**EliteFM saved products and sales packs** (Greg 2026-12-06, updated 2026-12-13): plan in EliteFM Docs/CUSTOMER_PRODUCTS_PROPOSAL.md, notes on branch `claude/saved-products-blocks-4-6` (no PR yet). Blocks 1 to 3 built in the local files: data, save from a quote line with price checks, add to a quote. Blocks 4 to 6 not started, waiting their turn for the local files. Decided by Greg 2026-12-13: Meallmore set uses the old script prices (8 items, £1,626 per set), carrier left blank, £50 charge from the old tick box, 34 McCombie Crescent not brought across. **Stock orders would be lost today:** delivery records only come from a sent PO, so stock sales get their own Deliveries to arrange list in this work. **Go live:** saved products, packs, agreed prices and address charges must survive (EliteFM Docs/GO_LIVE_AND_MIGRATION_PLAN.md section 6a): tables kept, links rebuilt by old code after the import, go live stops if a check fails. Open: Grove Care Home in Kemnay is kept with its £50 charge unless Greg says otherwise; Staff login not tested (needs Greg's OK for a local test login); no delete control for a saved product or pack; stock counts and reorder warnings are a separate design.
 
 **EliteFM state at 2026-12-09 (tidy up):** purchasing schema block 1 built in the local files (PurchaseOrders, lines, line sources, history, surcharges, Xero bill mirror; no queue page, merging or Xero push yet, PO queue since built on 2026-12-10, see the line below). Quote email now makes an HTML draft in Outlook through the Worker (Graph, Mail.ReadWrite granted to the EliteFM reps scope); the .eml route was dropped. Quote status changes go through actions only, free dropdown for Greg only, sent date cleared on Draft. Payment terms default Pro forma, Account only through a trade application. New Company script built (legal name, Companies House number). Proposals written, nothing built: company groups and sites (EliteFM PR 35), trade application (PR 34), quarterly stock take (PR 33), marketing (PR 24, answers applied in PR 28). Open EliteFM PR 18 (ticks and bulk actions, includes local file work) is left for Greg to merge.
 
@@ -304,6 +308,7 @@ Open (EliteFM lists): Filter pop up not seen live; Payment chase and Groups not 
 | 2026-12-11 | All EliteFM browse lists use one row look (Number: Name, pills below). Local only, EliteFM branch umhygi pushed, no PR yet. Greg to click through. |
 | 2026-12-11 | GitHub sync (evening): merged EliteFM PRs 64 to 70 (order changes docs and first blocks, order changes Teams routing, go live decisions D9 D10, price list proposal, COM FR checks and menu, price list block 1) and elite-shared PR 28; softfurnishing survey PR 16 merged (orders@ added to PO_MAILBOXES, already live). STATUS.md conflicts resolved by keeping every entry. No open PRs in any of the four repos. Merged branches could not be deleted from the cloud session (GitHub proxy blocks branch deletion); about 55 merged or empty branches remain, Greg or a Mac session to clear. XML not touched. |
 | 2026-12-13 | EliteFM docs sync: PR 71 merged 14 branches of build notes into main (see Open after GitHub sync). |
+| 2026-12-13 | EliteFM saved products (docs only): state of blocks 1 to 3 recorded, plan for blocks 4 to 6, Meallmore set, stock to delivery fix and go live rules, Greg's click checks in EliteFM Docs/TEST_PLAN.md. No infrastructure actions. |
 
 **Stock take build plan (2026-12-10):** EliteFM Docs/STOCK_TAKE_BUILD_PLAN.md ([PR 49](https://github.com/donniemurdo/EliteFM/pull/49)). Planning only, no local file touched. Build queued after item 5 of the local file queue (list screens, Home redesign, price flags block 2, COM FR certificates, PO acknowledgement and chasing); Wall TV and Sales overview wait until 2026-12-11. Phases: schema, snapshot script, take page, adjustments and export, scheduled run, dry run. Scheduled run spike (desk research): FileMaker Cloud supports script schedules but in UTC, so plan is a daily 22:00 UTC schedule where the script checks the UK date is a quarter end; schedule runs as the creator's Claris ID (Greg). Still to confirm on the real Cloud plan at phase 5.
 
