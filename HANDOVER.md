@@ -137,7 +137,7 @@ Built by Greg with Claude Code and agentic-fm on his Mac (`/Users/gwins/Developm
 
 * EliteFM head office billing and group KPIs (2026-12-13, local files only): quotes and sales bill to head office or the site, with that payer's terms and shared credit limit, and the PDFs show INVOICE TO. 296 quotes and 233 sales filled in. Group KPIs tab has real figures. Details and tests in EliteFM Docs/STATUS.md.
 * EliteFM company groups and sites (2026-12-13, local files only): blocks 1 and 2 and Home search built and tested. Company groups list and page (H- numbers), sites linked to a group, head office contacts offered on a site's quotes, who pays per site, search and Deleted items. EliteFM branch `claude/project-thread-5xtztk`, no PR yet. Click paths and tests in EliteFM Docs/STATUS.md.
-* EliteFM invoicing to Xero, block 0 (2026-12-15, Worker only): design in EliteFM Docs/INVOICING_XERO_PROPOSAL.md ([EliteFM PR 79](https://github.com/donniemurdo/EliteFM/pull/79)), Greg said all good to build. Worker routes under `/api/calendar/xero/` (status, contacts, Draft invoices with an idempotency key, invoice read back, prepayments by S- reference, prepayment allocation), Xero connect and callback for admins, nightly token keep alive ([survey PR 19](https://github.com/donniemurdo/elite-softfurnishing-survey/pull/19), deployed). Live tests passed: status, prepayment read (allocations and refunds seen), Draft INV-0135 for £1. Temporary browser test routes `/api/xero/test/*` were removed and the Worker redeployed (version a2e70943). Prepayment allocation not tested live yet: do it on the first real invoice with Greg watching.
+* EliteFM invoicing to Xero, block 0 (2026-12-15, Worker only): design in EliteFM Docs/INVOICING_XERO_PROPOSAL.md ([EliteFM PR 79](https://github.com/donniemurdo/EliteFM/pull/79)), Greg said all good to build. Worker routes under `/api/calendar/xero/` (status, contacts, Draft invoices with an idempotency key, invoice read back, prepayments by S- reference, prepayment allocation), Xero connect and callback for admins, nightly token keep alive ([survey PR 19](https://github.com/donniemurdo/elite-softfurnishing-survey/pull/19), deployed). Live tests passed: status, prepayment read (allocations and refunds seen), Draft INV-0135 for £1 (Greg deleted it). Temporary browser test routes `/api/xero/test/*` were removed and the Worker redeployed (version a2e70943). Prepayment allocation not tested live yet: do it on the first real invoice with Greg watching.
 
 ## 7. To do next (in this order unless Greg says otherwise)
 
@@ -161,7 +161,7 @@ EliteFM lists: Greg clicks through the new Filter and rows, joins code and name 
 
 EliteFM company groups: Greg clicks through (list in EliteFM Docs/STATUS.md), then PR and merge. After that the import split tool. Run `BILLTO_FillMissing` once after the customer import.
 
-EliteFM invoicing to Xero: blocks 1 to 3 in the local files when the local files slot opens (queued after warnings, delivery plan A2 and the price list loader). Greg to delete test Draft INV-0135 in Xero if not done.
+EliteFM invoicing to Xero: blocks 1 to 3 in the local files when the local files slot opens (queued after warnings, delivery plan A2 and the price list loader).
 
 ## 8. Rules
 
