@@ -105,3 +105,17 @@ Mitigation list: keep the field off every layout and out of the Staff privilege 
 | 7 | FileMaker: token field not on any layout, no verbose cURL, never in dialogs; placeholder in local ADK copies; rotate at go live | Greg and the EliteFM thread | No |
 | 8 | Check Xero scopes, drop payments if unused; register apps. redirect URI | Claude, Greg | Yes, Xero app |
 | 9 | Earlier open items 4 to 8, confirm WAF skip rule matches the exact client id | Claude, Greg | Deploy OK |
+
+## Progress, 2026-12-15 evening (Greg said go ahead)
+
+Done and deployed (elite-apps version after db2e3ae0, survey [PR 21](https://github.com/donniemurdo/elite-softfurnishing-survey/pull/21)):
+* Fix 1: Xero invoices are Draft only (AUTHORISED refused unless var XERO_ALLOW_AUTHORISED is yes), quantity and price limits, allocation must be the same customer and fit the credit and amount due.
+* Fix 4: Workers logs on, invocation logs off. One log line per service token call (route, client id, status, address; no body or query). First address a token is seen from is learned, any later new address raises a Teams card "New address used the FileMaker service token". Stored in R2 key security/service-ips.json.
+* Fix 8 part: apps. custom domain listed in wrangler; address lookup User-Agent no longer carries an email.
+* Worker support for a separate Xero token: var XERO_CLIENT_IDS. When set, those tokens can only call /api/calendar/xero/ and the reminder token cannot. Unset means no change.
+
+Waiting on Greg (queued last, none blocks other work):
+1. Create a second Access service token "EliteFM Xero" (Zero Trust, Access, Service Auth, Service Tokens, 1 year). Put the secret straight into a new FileMaker settings field and your password manager, never in chat. Give Claude only the client id (ends .access). Then Claude adds it to the policy of the "EliteFM calendar API" Access app and sets XERO_CLIENT_IDS. FileMaker Xero scripts then use the new token.
+2. Cloudflare dashboard, My Profile, API Tokens: edit the Elite cloud token and remove Access: Apps and Policies Edit. Greg gives it back only for a planned Access change.
+3. Staff policy: create an Access group of current staff (or a Microsoft 365 security group) and change the "Email domain" policy to it; check Zero Trust, Settings, Authentication shows one Microsoft Entra ID provider tied to the Elite tenant ID. Claude can make the policy edit when Greg confirms the list.
+4. FileMaker (EliteFM thread): the secret fields on no layout, no verbose cURL options or dialogs showing headers, placeholder secrets in the local ADK copies, rotate both tokens at go live.
