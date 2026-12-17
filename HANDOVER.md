@@ -95,6 +95,7 @@ Done items are in the archive copy.
 | 14 | Staff holidays route: deployed 2026-12-13. Greg may revoke the delegated Graph Explorer consent for gregadmin. Live data call untested until the first FileMaker pull | Greg | Open |
 | 15 | Retire `measure.` hostname once phones and FileMaker use `apps.` | Greg and Claude | Open |
 | 16 | FileMaker routes tidy: DONE 2026-12-17. Worker serves only `/api/fm/<reminders, drafts, files, survey, holidays, companieshouse, vat, teams, xero/...>`; old `/api/calendar/` removed (Worker 47c68018). Still Greg's: in the Access app "EliteFM calendar API" delete the two `/api/calendar` entries, and in the WAF skip rule drop the `/api/calendar/` path. FileMaker Cloud must use `/api/fm/` at go live | Greg | Cleanup open |
+| 17 | Wall TV: Worker deployed 2026-12-17 (version b99b888c). Routes `/api/fm/wall/snapshot` and `/heartbeat`, pages `/wall/plan`, `/wall/supply`, `/wall/control`. Access app "Wall TV" on `apps.elitecontractfurniture.co.uk/wall` (1 month session, staff policy plus "Wall TV account" for wall@, made by Greg). Worker: its AUD is `WALL_AUD`, accepted on `/wall` only; wall@ is `WALL_EMAILS`, refused elsewhere. Left: Greg signs in once as wall@ on the TV computer and diaries a re-sign in at 3 weeks; FileMaker push built by the standing thread; sign in not yet seen working | Greg | Open |
 
 ## 8. Open cross app decisions
 
@@ -115,6 +116,7 @@ Done items are in the archive copy.
 
 | Date | Change |
 |---|---|
+| 2026-12-17 | Worker: wall TV routes and pages deployed (survey PR 27, version b99b888c). Snapshot in R2 `wall/snapshot.json`, latest only. New Access app Wall TV and kiosk account wall@ (item 17). |
 | 2026-12-17 | Worker: FileMaker routes moved to `/api/fm/`, old `/api/calendar/` removed. Deployed (47c68018). |
 | 2026-12-17 | EliteFM system review builds finished in local files (detail in EliteFM Docs/STATUS.md, Docs/QUEUE.md). Service visits and Elite items off POs handed to the standing FileMaker thread. |
 | 2026-12-17 | Cleanup: 21 unmerged elite-shared branches and 17 EliteFM branches of notes merged; note rewritten to cross app only; survey history to docs/survey-apps.md; full previous note archived; EliteFM Docs/system/ area docs, QUEUE.md, docs check added. Survey PRs 22 to 24 deployed (version 5c361112). |
