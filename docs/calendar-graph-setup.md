@@ -21,8 +21,8 @@ EliteFM asks the Worker to put a follow up event in the sales rep's own Outlook 
    Changes can take 30 minutes to 2 hours to apply.
 3. **Worker secrets** (never in chat): `npx wrangler secret put GRAPH_TENANT_ID`, `GRAPH_CLIENT_ID`, `GRAPH_CLIENT_SECRET`.
 4. **Worker vars** in wrangler.jsonc: `CALENDAR_REPS` (the rep mailboxes, comma separated) and `CALENDAR_CLIENT_IDS` (the Access service token client id, step 5). The Worker refuses a mailbox not on this list even if Microsoft would allow it.
-5. **Cloudflare Access change (Greg must approve):** create a service token "EliteFM FileMaker". Create an Access application for `measure.elitecontractfurniture.co.uk/api/calendar` with one Service Auth policy allowing only that token. Add the new application's AUD to `POLICY_AUD` (comma separated list is supported). The existing Microsoft login application is unchanged.
-6. **FileMaker:** Insert from URL to `https://measure.elitecontractfurniture.co.uk/api/calendar/reminders`, POST, headers `CF-Access-Client-Id` and `CF-Access-Client-Secret` (stored in an admin only AppSettings field, not in scripts), JSON body. Replaces the .ics step.
+5. **Cloudflare Access change (Greg must approve):** create a service token "EliteFM FileMaker". Create an Access application for `apps.elitecontractfurniture.co.uk/api/calendar` with one Service Auth policy allowing only that token. Add the new application's AUD to `POLICY_AUD` (comma separated list is supported). The existing Microsoft login application is unchanged.
+6. **FileMaker:** Insert from URL to `https://apps.elitecontractfurniture.co.uk/api/calendar/reminders`, POST, headers `CF-Access-Client-Id` and `CF-Access-Client-Secret` (stored in an admin only AppSettings field, not in scripts), JSON body. Replaces the .ics step.
 7. **Deploy** only after steps 1 to 5, checking `wrangler.jsonc` still has `"jurisdiction": "eu"`. Run `./build.sh && npm test`.
 
 ## Not yet decided

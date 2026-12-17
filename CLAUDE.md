@@ -5,7 +5,7 @@ Shared files for all Elite apps: `HANDOVER.md` (the shared memory), `design/` (b
 ## Before you start
 
 1. `git pull`.
-2. Read `HANDOVER.md` in full, then `design/elite-design.md` for any UI work.
+2. Read `HANDOVER.md` (short, cross app only), then `design/elite-design.md` for any UI work.
 
 ## Rules
 
@@ -16,4 +16,4 @@ Shared files for all Elite apps: `HANDOVER.md` (the shared memory), `design/` (b
 
 ## When you finish
 
-Update `HANDOVER.md` (Done, To do, Infrastructure, Open, change log) and push.
+Follow HANDOVER.md section 6 (triggers). Cross app changes: update HANDOVER sections 7 or 8 and add one change log line. EliteFM changes go in EliteFM `Docs/system/` area docs and `Docs/STATUS.md`, not here. Push.

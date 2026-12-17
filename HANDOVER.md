@@ -1,257 +1,120 @@
 # Elite Apps and Systems: handover note
 
-Last updated: 13 December 2026.
+Last updated: 17 December 2026 (cleanup: note slimmed, survey history moved out, EliteFM area docs added).
 
-Read this before starting any piece of work. At the end of each piece of work, update the Done, To do, Infrastructure and Open sections, add a line to the change log, and change the existing line rather than adding a competing one. Where this note and a repo disagree, the repo wins; fix the note.
+Read this first. It holds cross app facts only: how we work, where things live, rules, infrastructure and open decisions that span apps. EliteFM detail lives in EliteFM `Docs/system/`. The full note as it stood before the cleanup is kept verbatim in [docs/archive/HANDOVER-full-2026-12-17.md](docs/archive/HANDOVER-full-2026-12-17.md) (grep it, do not read it whole).
 
-## How we work
+## 1. How we work
 
-This is the working method unless a better way comes up (Greg, 2026-10-23).
+* **GitHub is the link** between this project (claude.ai) and Claude Code on Greg's Mac. No live sync. Pull before, push after.
+* **The repos are the record.** Claude Code on the Mac cannot see the project chat or its memory, so every decision must end up in a repo doc. Project memory holds pointers only.
+* **Where work happens:** FileMaker work in the local Elite_UI and Elite_Data copies on Greg's Mac (ADK, agentic-fm, Remote Control). App, Worker and Cloudflare work in the cloud project.
+* **Local FileMaker files: one session at a time.** Two sessions at once crashed FileMaker (2026-12-16). Order of work is in EliteFM [Docs/QUEUE.md](https://github.com/donniemurdo/EliteFM/blob/main/Docs/QUEUE.md). Worker, Xero API, docs and planning run in parallel because they do not touch the files.
+* **Release:** EliteFM builds stay in the local files until the Cloud upload at go live (strip ADK parts, turn off "Log in using", re-encrypt). Worker changes deploy from `elite-softfurnishing-survey` main only.
+* **Small, single goal threads**, Sonnet 5.5 by default; ask Greg before a higher model. At most 2 subagents at once.
 
-* **GitHub is the link** between this project (claude.ai) and Claude Code in VS Code on Greg's Mac. There is no live sync between them.
-* **Pull before, push after.** Every session pulls the repos before starting and pushes when done, so both sides see the same code.
-* **This note is the shared memory.** Claude Code on the Mac does not see the project chat or its memory. Each repo's `CLAUDE.md` points here and to `design/`.
-* **Where work happens:** FileMaker work in VS Code with agentic-fm on Greg's Mac. App and Cloudflare work in this project.
-* **Remote Control:** a project thread can run Claude Code on Greg's Mac by Remote Control, with Greg's approval, when a task needs the Mac.
-* **EliteFM:** its `CLAUDE.md` is left as it is because agentic-fm relies on it, so it does not point here. When FileMaker work affects the survey apps or this note, update this note as well.
+## 2. Goal and architecture
 
-## 1. Ownership
-
-This project owns the code, the Cloudflare setup, the repos, tests and this note. For anything outside the code (Cloudflare settings, R2, Access, Teams, GitHub): do what the tools allow, otherwise give Greg exact steps or commands and track it in section 9 until Greg confirms it is done.
-
-At the end of every piece of work Greg gets: the changes on GitHub (a PR per repo, no zip needed, Greg 2026-10-23), and this note brought up to date.
-
-## 2. About Greg and the goal
-
-Greg is a director at Elite Contract Furniture, Glasgow (B2B contract furniture, family business since 1954). Goal: AI built apps for the business, made as and when needed, linked so information is entered once, with an excellent and consistent UI.
-
-Target architecture: FileMaker is the central system and holds all information.
+Greg is a director at Elite Contract Furniture, Glasgow (contract furniture, family business since 1954). Goal: AI built apps for the business, linked so information is entered once, with one consistent UI.
 
 ```
-Survey apps (phones, offline first)  ->  FileMaker (sale and order)  ->  Xero (invoicing)
+Survey apps (phones, offline first) -> EliteFM (FileMaker: quote, sale, PO, delivery, invoice) -> Xero
+                                         ^  |
+                     Worker (Cloudflare) <--+--> Microsoft Graph (Outlook, calendar, SharePoint), Companies House, Teams
 ```
 
-* Xero only ever receives data from FileMaker (EliteFM Roadmap Phases 3 and 4).
-* Match companies by ID, never by name (CompanyID in FileMaker, XeroContactID for Xero).
-* Every supplier and product has its own FileMaker code, so importing jobs from FileMaker is not simple. Check the DDR before proposing links.
+* Xero only receives from FileMaker. Match by ID, never by name (CompanyID, XeroContactID).
+* The survey app must work fully without any FileMaker link until EliteFM is live (Greg, 2026-10-23).
 
-## 3. Apps and repos
+## 3. Apps, repos and addresses
 
-| App | Repo | Status |
+| App | Repo | State |
 |---|---|---|
-| Soft furnishings survey (curtains, blinds, pelmets, voiles, hardware) at the root of measure.elitecontractfurniture.co.uk, office admin page at `/admin/`, the Worker | [donniemurdo/elite-softfurnishing-survey](https://github.com/donniemurdo/elite-softfurnishing-survey) (private; the zip folder is named elite-curtain-survey) | In build, focus |
-| Bed survey at `/beds/` | [donniemurdo/elite-bed-survey](https://github.com/donniemurdo/elite-bed-survey) (private) | Backburner |
-| EliteFM (FileMaker) | [donniemurdo/EliteFM](https://github.com/donniemurdo/EliteFM) (docs plus XML snapshots of the files in XML/, .fmp12 and Local Files not in git) | In build, focus. Phase 1: quote PDF and email tested by Greg 2026-12-04; View Quote and Send Quote buttons, Sent lock, delivery address picker and the quote side of customer delivery built the same day in the local files, Greg to test. Quote lines table rebuilt, then the quote page makeover built 2026-12-04 (status stepper, summary boxes, tabs, Heading, Note and Subtotal lines), line history, filter chips, line card redesigned to match, awaiting Greg's sign off. Company page restyled 2026-12-06 with Addresses, Documents (file uploads such as credit applications), Activity KPIs and a richer Quotes list, Greg to test. XML snapshot XML/261204. Resume point in its Docs/STATUS.md "Next session". Status at 2026-12-16: order chain, invoicing (Xero push off) and price flags built locally; Greg's yes and no list in Docs/SYSTEM_REVIEW.md section 11; states in Docs/STATES.md. |
-| Shared files (this repo) | [donniemurdo/elite-shared](https://github.com/donniemurdo/elite-shared) | Handover note, `design/`, `docs/` |
+| Soft furnishings measure and fit app, office admin `/admin/`, and the Worker `elite-apps` | [elite-softfurnishing-survey](https://github.com/donniemurdo/elite-softfurnishing-survey) | Live. Address apps.elitecontractfurniture.co.uk (measure. kept until retired) |
+| Bed survey at `/beds/` | [elite-bed-survey](https://github.com/donniemurdo/elite-bed-survey) | Backburner. Copied into `public/beds/` of the survey repo to deploy |
+| EliteFM (FileMaker) | [EliteFM](https://github.com/donniemurdo/EliteFM) (docs only; .fmp12 not in git) | In build in the local files; Cloud holds the live old build. Go live plan: Docs/GO_LIVE_AND_MIGRATION_PLAN.md |
+| Shared files | [elite-shared](https://github.com/donniemurdo/elite-shared) | This note, `design/`, `docs/` |
 
-**EliteFM:** do not copy its rules here. Read its own files first:
-[CLAUDE.md](https://github.com/donniemurdo/EliteFM/blob/main/CLAUDE.md),
-[Docs/STATUS.md](https://github.com/donniemurdo/EliteFM/blob/main/Docs/STATUS.md),
-[Docs/ROADMAP.md](https://github.com/donniemurdo/EliteFM/blob/main/Docs/ROADMAP.md),
-[Standards/FileMakerStandards.md](https://github.com/donniemurdo/EliteFM/blob/main/Standards/FileMakerStandards.md) (since 2026-12-07 a short index; the standards are in `Standards/topics/`, older STATUS entries in `Docs/status-archive/`. Read the index, then grep or open only the file you need; never read them whole).
-Built by Greg with Claude Code and agentic-fm on his Mac (`/Users/gwins/Development/FileMaker/EliteFM`). Since 2026-12-04 Claude edits local copies of Elite_UI and Elite_Data through the Claris ADK (FileMaker Cloud blocks ADK schema access); the Cloud files are live and are never edited. Uploading the local copies back replaces the live files: strip the ADK components and re-encrypt first. Hosted on FileMaker Cloud. Don't build ahead of the roadmap phase gates without Greg's OK.
+R2 bucket `elite-surveys` (EU jurisdiction). Login: Cloudflare Access with Microsoft, staff email list policy. Teams: Workflows webhooks.
 
-**Priorities:** EliteFM and soft furnishings first. Bed survey on the backburner. Survey to FileMaker link: agree the design now, build later.
+## 4. Where things live (one home per topic)
 
-## 4. How the survey apps work
+| Topic | Home |
+|---|---|
+| Cross app rules, infrastructure, open cross app decisions | This note |
+| EliteFM how each area works now (13 areas) and the system map | EliteFM `Docs/system/` (README first) |
+| EliteFM what was built, by date | EliteFM `Docs/STATUS.md` (last 7 days), older in `Docs/status-archive/` |
+| EliteFM what is next and who holds the files | EliteFM `Docs/QUEUE.md` |
+| EliteFM build standards (naming, scripts, UI) | EliteFM `Standards/FileMakerStandards.md` index, UI in `Standards/ui/README.md` |
+| EliteFM proposals and plans | EliteFM `Docs/` (history once agreed; status line at the top of each) |
+| Record states | EliteFM `Docs/STATES.md` |
+| Survey apps: how they work, history, gotchas | [docs/survey-apps.md](docs/survey-apps.md) |
+| Brand and design | `design/elite-design.md`, `design/elite-brand.css`, `design/logos/` (brand PDFs win) |
+| Worker security reviews | `docs/worker-security-review.md`, `docs/worker-security-review-2026-12-15.md` |
+| Graph setups | `docs/calendar-graph-setup.md`, `docs/holidays-graph-setup.md`, `docs/attachments-graph-setup.md` |
+| Claude AI plan | `docs/ai-plan.md` |
 
-**Hosting and deploy**
-* One Cloudflare Worker, `elite-apps` (renamed from elite-surveys on 2026-12-09), serves both apps. `run_worker_first` is on, so the Worker handles every request. workers.dev and preview URLs are off on purpose.
-* The bed app is not deployed from its own repo: copy its files into `public/beds/` of the soft furnishings repo and deploy from there.
-* Release: `./build.sh` (joins `app/` parts into `public/index.html`), bump the cache name in `public/sw.js` and `APP_VERSION` in `app/_p6.js` to the same number (live is v19, deployed 2026-10-27 11:43 UK, version 99998b87; main matches live), run `npm test`, then `npx wrangler deploy`. Phones only update after the cache name changes. There is an in app update banner, and a sign out and update screen that requires a saved draft file first.
-* Deploys can run from the project cloud environment (scoped Cloudflare token). Any deploy needs Greg's go ahead, and anything that might break the live app on site is flagged before shipping.
+## 5. Rules
 
-**Apps**
-* Offline first: service worker, localStorage, photos in IndexedDB. The service worker skips `/api/`, `/beds/`, `/curtains` and `/admin`.
-* Export: Excel only (ExcelJS), no CSV. The admin Excel download needs `exceljs.min.js` in `public/admin/`.
-
-**Storage (R2 bucket `elite-surveys` in the EU jurisdiction, bound as `SURVEYS` with `"jurisdiction": "eu"`)**
-* Any wrangler command on the bucket needs `--jurisdiction eu` (for example `npx wrangler r2 object get elite-surveys/measures/all.json --jurisdiction eu --remote --pipe`). Without it wrangler looks for a bucket that no longer exists.
-* Surveys: `curtains/<email slug>/<id>.json` plus `.prev.json` copies.
-* `bymeasure/<id>.json` pointers so a fitter loads the latest survey for a job whoever saved it. From v18 the pointer holds a revision number (`rev`) and device id: phones send `X-Base-Rev`, a stale save gets 409 and the phone merges room by room (a room changed on both sides is kept twice and shows as a possible duplicate). Saves without the header (v17 phones) are not checked.
-* `review/<id>.json` (v18): short summary from the last save (counts, missing items, size checks, snags) for the admin job form and Teams cards.
-* Jobs: one object, `measures/all.json`, written with an etag check and retry; previous copy in `all.prev.json`. Fine for hundreds of jobs; move to D1 if it grows.
-* People list (from PR #3): `people/all.json`, previous copy in `people/all.prev.json`.
-
-**Login**
-* Cloudflare Access with Microsoft Entra (M365). The Worker also verifies the Access token itself and fails closed.
-* `wrangler.jsonc`: `TEAM_DOMAIN`, `POLICY_AUD` (one or more Access app audience tags, comma separated), `ALLOWED_DOMAIN` (elitecontractfurniture.co.uk), `ADMINS` (greg), `OFFICE` (betsy, greg; Amen removed 2026-12-07).
-* Staff already signed in to M365 get in without a prompt (expected).
-* Live since v14 (PR #3 carried in PR #4): `ADMINS` and `OFFICE` see every job and use `/admin/`. Everyone else sees only jobs where they are measurer or fitter (no change history), can only change status on those, can only open the survey for those, and is sent away from `/admin/`. Only `ADMINS` edits the people list at `/admin/people.html`; office reads it for the job form dropdowns. Someone outside the company domain gets in only while Active in the people list (and only if Access lets them in); they cannot open `/beds/` or bed backups.
-
-**Jobs**
-* One job can have a measure visit and a fit visit. Fit only jobs (`fitOnly = '1'`) have no measure visit; the client supplied sizes.
-* Each job keeps a change history (who changed what).
-* Fields: customer, site, postcode, ref, contact, phone, email, measure date and time, measurer, fit date and time, fitter, supplier, access and parking notes, notes for the measurer, notes for the fitter, status, fit status.
-
-**Teams**
-* A Teams Workflow ("Send webhook alerts to a chat") posts adaptive cards with an @mention of the measurer or fitter into the group chat Measure & Fit (4 people) when a measure or fit is booked or changed, or a job is cancelled.
-* From v18 also: Measured (who, counts, what is missing or to complete, link to admin), Fitted (items ticked, snags), Measure or fit reopened, On hold. No mention on these; they are for the office.
-* Worker secret `TEAMS_WEBHOOK_URL`. The link is the secret: never print it. The admin form has a tick box to skip the message per save.
-
-**Address lookup (admin)**
-* Free OpenStreetMap by default: postcode gives streets, the user types the house number. Cannot list house numbers or find many businesses.
-* Optional `GOOGLE_MAPS_KEY` secret switches to Google Places (better results, small cost).
-
-## 5. Design and brand
-
-* The brand PDFs are the source (Greg, 2026-10-23). All colours, fonts, buttons, forms and logos come from the shared design file: [design/elite-design.md](design/elite-design.md), tokens in `design/elite-brand.css`, logos in `design/logos/`. Do not invent styles; add anything missing to the design file first.
-* Elite CF for all internal apps; Beds and FF&E styling only on what those customers see. Each app keeps its own copy of the CSS and fonts so it works offline.
-* Light theme only.
-* Soft furnishings app and admin pages use the brand since v14 (Poppins and Lato bundled, navy bar, olive #686D1E main buttons, logos). New components there: top bar with menu sheet (sign out in its own last section), job card with step list, segmented tap buttons for lists of 4 or fewer, "choose one" flag on blank critical fields. The bed survey still uses the old styling.
-
-## 6. Done
-
-**Soft furnishings survey and admin (previous chat)**
-* Full UI redesign with hub tiles and accordions.
-* Jobs start screen with search and filters (today panel, mine, type, date).
-* Office admin page: job form, duplicate, history, Excel download, New measure and New fit buttons, filters, address lookup.
-* Fit visits show the survey the measurer entered. Fitter notes at job level only.
-* Track or pole width as the default measurement with optional window width; rail suggestion inside the Window and wall section.
-* Window type help with a casement default.
-* Fit completion screen (tick each item, snag notes, job photos, fit notes, customer signature) feeding the Excel job sheet.
-* Checks before Mark as measured and Mark as fitted. Size sanity warnings.
-* Visible backup status on the job screen. Call and Directions buttons. Update banner. Access and parking notes. Change history. Teams notifications. Security assessment.
-
-**This project (2026-10-23)**
-* Both survey repos pushed to GitHub, private (infra item 5).
-* Cloud environment set up with a scoped Cloudflare token (expires 2027-10-23); read access to the Worker, secrets, R2 and the zone verified. Write access not proven until the first real deploy.
-* Shared design file drafted from the brand PDFs.
-* Survey to FileMaker data flow design agreed in principle: [docs/survey-to-filemaker.md](docs/survey-to-filemaker.md). Key: every measure comes from a FileMaker quote and is keyed by its Q- number (S- once ordered, same serial); FileMaker pushes quote and client data to the Worker so a Q- number fills in the client; FileMaker pulls finished surveys every 15 minutes via a server schedule under Greg's Claris ID (re-save yearly). No extra Claris licence needed. Jobs are created explicitly by the office (FileMaker checkbox or admin page, Measure or Fit only, one job per Q- number). Nothing built.
-* Survey review and quoting recommendation: [docs/survey-review-and-quoting.md](docs/survey-review-and-quoting.md). Office reviews each item and clears warnings on a new admin review screen; only Checked surveys go to FileMaker; supplier, product and fabric are picked and priced in FileMaker on a new allocation card off the quote (not on the web page, because FileMaker owns the catalogue, codes and costing). Greg's answers recorded 2026-10-23 (Curtainwise costs fabric metres and making; that send lives in FileMaker). Nothing built; remaining decisions in section 11.
-* This shared repo and note created.
-* Tests fixed: `npm install`, then `./build.sh && npm test` runs all 7 files from the repo (Playwright for app and admin, Node for the Worker).
-* People list, own jobs only and external user support (soft furnishings [PR #3](https://github.com/donniemurdo/elite-softfurnishing-survey/pull/3), live in v14). Measurer and fitter fields are dropdowns from the list, sales reps appear as measurers, "Someone else..." for a one off.
-* Release v13 (soft furnishings PR #1, live 2026-10-23, version 547e2eaa): office notes (access and parking, notes for the measurer or fitter) shown in full in a Kiwi "Read before you start" box at the top of the job screen, plus a "Notes, read first" chip on job list cards; phone and pin icons on Call and Directions; admin New measure shows only measure fields and New fit only fit fields (Edit and Duplicate show all).
-* Release v14 (soft furnishings [PR #4](https://github.com/donniemurdo/elite-softfurnishing-survey/pull/4), live 2026-10-23, version c169667a, includes PR #3): app style redesign per the UI plan (top bar, menu top right with sign out in its own section that saves first, new job home with job card and steps, tap buttons for short choices, brand fonts, colours and logos, admin side navigation); heading, lining, drop reference and blind fit start blank and are flagged; fabric allocation removed from the app (FileMaker does it), a "fabric chosen by the customer" note kept; all sizes in cm with one decimal, mm surveys converted once on load (phone, cloud, draft file), Excel headings in cm.
-* Release v15 ([PR #5](https://github.com/donniemurdo/elite-softfurnishing-survey/pull/5), live 2026-10-23, version ff4b203e): fixed users being stuck after the 24h Access session expired (service worker served the cached page so the login never appeared; pages now network first with offline fallback, `/signin` route and Sign in button). Office only Fabrics and Allocate fabrics screens restored as an interim until the new FileMaker allocates fabric (confirmed by Greg 2026-10-23). The app needs no FileMaker link: Q- ref optional, jobs entered by hand.
-* Release v16 ([PR #6](https://github.com/donniemurdo/elite-softfurnishing-survey/pull/6), live 2026-10-23, version c6ebff7d): Supplier data Excel and CSV leave out client details and all notes, name the file by job ref, and add a Location column (room and window) per item; it is the file the office sends Curtainwise until the new FileMaker produces it. New test `tests/tsup.mjs`.
-* Release v17 ([PR #7](https://github.com/donniemurdo/elite-softfurnishing-survey/pull/7), live 2026-10-23, version dcdd5935): People page email box no longer loses focus after the first character; the External label shows only for a complete outside email.
-
-* Release v18 ([PR #8](https://github.com/donniemurdo/elite-softfurnishing-survey/pull/8), deployed 2026-10-26 18:03 UK, version d0bc02b2): fixes from the first day of testing. Choice buttons (control side and others) fixed: their `wrap` class clashed with the page `.wrap`. Ceiling drops take off a track deduction by heading (wave and pinch pleat 3 cm, pencil 1 cm, other headings 0, editable in Settings), separate from the floor gap. "Flooring not fitted yet" on to floor drops, flagged as needing completion until a flooring thickness is entered. Window and wall puts the calculated rail or pole size into Rail or pole width; a different size already there is kept with a warning. Admin job form shows the saved survey summary and Open full survey (phone app read only at `/?review=<job>`). Teams cards for measured, fitted, reopened, on hold. Two people on one job merge instead of last save wins. Mark as measured or fitted backs up first. Excel shows each deduction and a "How the drop was worked out" column. A room number that appears twice (merge or keyed twice) is an issue on the Check screen, admin summary and Teams count, and flagged on every line of the office Excel so it is not ordered twice. New tests `t18.mjs`, `t18w.mjs`.
-
-* EliteFM lists (2026-12-11, local files only): Companies, Suppliers, Products and Fabrics have one Filter button (Companies: Type and Status), code and name with pills below, row shading and dividers on all browse lists. Branch umhygi in EliteFM, no PR yet.
-
-* EliteFM head office billing and group KPIs (2026-12-13, local files only): quotes and sales bill to head office or the site, with that payer's terms and shared credit limit, and the PDFs show INVOICE TO. 296 quotes and 233 sales filled in. Group KPIs tab has real figures. Details and tests in EliteFM Docs/STATUS.md.
-* EliteFM company groups and sites (2026-12-13, local files only): blocks 1 and 2 and Home search built and tested. Company groups list and page (H- numbers), sites linked to a group, head office contacts offered on a site's quotes, who pays per site, search and Deleted items. EliteFM branch `claude/project-thread-5xtztk`, no PR yet. Click paths and tests in EliteFM Docs/STATUS.md.
-
-## 7. To do next (in this order unless Greg says otherwise)
-
-**Updated 2026-12-16:** items 1 to 7 below are the survey app list from October and are kept for history. Current EliteFM work is in EliteFM Docs/SYSTEM_REVIEW.md section 11 (Greg's yes and no list) and Docs/GO_LIVE_AND_MIGRATION_PLAN.md; the survey link, SharePoint attachments and Worker failure warnings are in the thread "Link survey app and add attachments".
-
-1. v18 is live (2026-10-26 18:03 UK). Greg checks it on 2026-10-27 before v19 goes out: a Measured card in Measure & Fit, Hotel Du Vin on the admin page (its copy is from v17, so the summary shows once David saves again on v18). Ceiling drops on existing surveys read shorter by the track deduction.
-   v19 live 2026-10-27 ([PR #9](https://github.com/donniemurdo/elite-softfurnishing-survey/pull/9)). Also in v19: track deduction defaults 2 cm wave and pinch, 0 cm pencil (saved settings reset once, `set.trkV`); operation defaults to hand drawn; opening a job loads the latest cloud copy (merges if changed on both); closing a job (switch or back to Jobs) saves to the cloud first, the switch box only shows if that fails. Office review: Edit survey on the admin page (app at `/?review=<job>&edit=1`, Save changes, every field change logged in `checks/<job>.json`), Checked, correct per warning, Mark survey as checked (Teams card; shows as needing checking again if saved after). Measurers can no longer unmark measured (worker 403). Scope: blind chains and safety devices (item 4), office review (item 5), and locking: once marked measured the measure survey locks on phones, flagged items stay editable until answered then lock, no notes or photos added unless the office unlocks; only Greg and office unlock (Reopen). Fit completion still works on a fit visit (Claude's reading, told to Greg).
-2. People list: live in v14. Greg opens `/admin/people.html` and adds David MacFarlane (measurer) and any fitters and reps. Until someone is in the list, the office uses "Someone else..." on the job form. Measurers now see only their own jobs.
-3. Scot Rigby (external measurer and fitter, emailed PIN, deferred until near his first job): Greg adds him on the People page, then sets up Access as in section 9 item 2. The Worker side is already in PR #3.
-4. Blind child safety:
-   * Applies to every internal blind with a chain or cord (BS EN 13120:2009+A1:2014; BBSA says supplying or fitting a non compliant blind is illegal). Checked 2026-10-26.
-   * Hanging height per blind (floor to top of blind).
-   * Chain length to order = hanging height minus 150 cm, rounded down to 1 cm, so the bottom of the chain is over 1.5 m from the floor. The app must never allow a longer chain (Greg). Chains are made to measure.
-   * Warnings only, never block (Greg): hanging height missing, no safety device, chain under 50 cm, hanging height 150 cm or less.
-   * Required safety device per chain operated blind: tensioner fixed to wall, breakaway, or chain break.
-   * All of it in the Excel export.
-   * Excel (the blind maker) already takes Install Height and calculates Control Length: hanging height feeds Install Height, and our chain length becomes a check against theirs.
-5. Survey review: critical choices start blank (done in v14); next a shared warning rules file, survey locks after Measured; then the admin review screen with edits, warning clearance and Mark as checked. Steps A and B in [docs/survey-review-and-quoting.md](docs/survey-review-and-quoting.md) section 7. No FileMaker change.
-6. Later: FileMaker format Excel export (Greg supplies the format), cloud backup for the bed survey, Curtainwise column template, possibly an import of jobs from FileMaker (check the DDR first). Survey to FileMaker stage 0 (UUID survey ids, revision counter) fits here, see section 10.
-7. Claude AI (plan [docs/ai-plan.md](docs/ai-plan.md), 2026-12-07): after Greg's go ahead and infra item 8, build the Worker `/api/ai/extract` route, test on 10 real supplier PDFs and 5 large acknowledgements, then the FileMaker review card. Nothing built yet.
-
-EliteFM lists: Greg clicks through the new Filter and rows, joins code and name with a colon on one line (requested 2026-12-11), then PR and merge.
-
-EliteFM company groups: Greg clicks through (list in EliteFM Docs/STATUS.md), then PR and merge. After that the import split tool. Run `BILLTO_FillMissing` once after the customer import.
-
-## 8. Rules
-
-* Never ask Greg to paste secrets, passwords, keys or tokens into chat. Secrets are set with `npx wrangler secret put`. Never print secret values in notes, logs or commits.
-* The Entra client secret must never be repeated anywhere; rotate it if it ever appears.
+* Never ask Greg to paste secrets into chat. Secrets go in with `npx wrangler secret put`. Never print secrets, token ids or permission ids in notes, logs or commits. The Entra client secret is never repeated anywhere; rotate it if it appears.
 * Keep all repos private.
-* Cloudflare Access: the cloud token has Access Apps and Policies Edit (Greg, 2026-10-23). Claude changes Access only when Greg asks, and reports exactly what changed. The measure app is a zone level Access app (`/zones/<zone>/access/apps`; the account level list shows nothing). Other security settings stay Greg's; give him steps.
-* Never delete data, buckets or files without asking first and saying exactly what will be lost.
-* Say before shipping if something might break the live app measurers use on site.
-* If a request could mean two things, ask one short question.
-* Check the repos and this note before building. Reuse the existing login, storage, admin and Teams setup, and keep every app consistent with the shared design file.
-* Style: short and structured, no flattery, say plainly when something is wrong. Emails and documents for Greg: avoid hyphens where possible, no sign offs.
+* Cloudflare Access changes only when Greg asks; report exactly what changed. The measure app is a zone level Access app.
+* Never delete data, buckets or files without asking and saying exactly what will be lost.
+* Say before shipping anything that might break the live survey app.
+* Never deploy if `wrangler.jsonc` lacks `"jurisdiction": "eu"` on SURVEYS.
+* Design: brand PDFs and `design/` win. No new styles. Olive `#686D1E` buttons, Poppins headings, Lato body. All measurements in cm (one decimal).
+* EliteFM: in the UI every delete is a soft delete, even for Greg; the only hard delete is the one Elite_Data cleanup process (Greg, 2026-12-10).
+* UI builds must be viewed on screen (screenshots) before reporting, not only script tested (Greg, 2026-12-10 and 2026-12-16). Windows is the main client: all staff except Greg use Windows laptops (2026-12-16).
+* Style: short and structured, no flattery, say plainly when something is wrong. Emails and documents for Greg: avoid hyphens, no sign offs. Times in UK local time.
+* **When a later dated Greg decision conflicts with an earlier one, the later one wins.** Change the existing line; never add a competing one.
 
-## 9. Infrastructure actions (tracked until Greg confirms)
+## 6. Keeping docs current (triggers)
+
+1. **End of every build:** update the EliteFM area doc(s) touched (How it works, Open, Recent changes) and add one STATUS entry. Not done until this is pushed.
+2. **Greg decides something:** write it into the area doc's Rules line that turn (dated). Memory alone does not count.
+3. **Proposal agreed:** copy the decisions into the area doc; set the proposal's status line to Superseded.
+4. **Cross app change** (Worker, Access, Graph, Xero app, infrastructure): update sections 7 or 8 here and add a change log line.
+5. **Daily docs pass (18:00 UK):** merge docs PRs, list branches with work not on main, archive STATUS entries older than 7 days, run `tools/docs_check.sh` in EliteFM.
+
+## 7. Infrastructure actions (open until Greg confirms)
+
+Done items are in the archive copy.
 
 | # | Action | Who | Status |
 |---|---|---|---|
-| 1 | Move R2 bucket `elite-surveys` out of North America. The `--location weur` hint is ignored when a bucket name is reused, so the bucket was recreated in the EU jurisdiction (Greg's choice), same name. Cloudflare places it in EEUR; data is guaranteed to stay in the EU. 11 test objects deleted, old bucket deleted, Worker redeployed with the EU binding, write and read checked. | Claude | **Done and confirmed 2026-10-23.** Real cloud backups from Greg's phone landed in the EU bucket on v13 (10:46 UK) and on v15 (11:09 UK, cm format). |
-| 2 | Cloudflare Access: Microsoft for staff, emailed PIN for Scot only. **Staff part done 2026-10-23:** the measure app (zone level Access app) allows one login method (Microsoft) with Instant Auth on; Greg confirmed a private window goes straight to Microsoft. **When Scot is added, two options (Greg to choose; recommended A):** A) separate address `fit.elitecontractfurniture.co.uk` on the same Worker with its own Access app, One time PIN only, policy allows only Scot's email; Claude can create it (token has Access edit) and adds the route and its audience tag to `POLICY_AUD`. Staff app untouched. B) same address: re-tick One time PIN, add a policy allowing only Scot's email with login method One time PIN, require Microsoft on the staff policy, turn Instant Auth off; staff then see a two button login screen. | Claude when Greg asks | Staff part **Done 2026-10-23**. Scot part open: A or B not chosen, deferred until near his first job |
-| 3 | Teams: `TEAMS_WEBHOOK_URL` is already set as a Worker secret (seen by the 2026-10-23 deploy check). Still to do: live test with a real booking; a card should appear in Measure & Fit with the measurer mentioned. | Greg tests | Open, live test unconfirmed |
-| 4 | Measurers move to the new address (save a draft file first, then re add the Home Screen icon). Bed app is at `/beds/`. Retire the old morning-queen-dc99 workers.dev address. | Greg and measurers | **Done 2026-10-23.** David uses the new address; Greg deleted the morning-queen-dc99 Worker (checked: only elite-surveys remains, its workers.dev and preview URLs are off). Its unused Access app was deleted too (Greg's OK); only the "measure" Access app remains |
-| 5 | Push both repos to GitHub (private). | Claude | **Done 2026-10-23** |
-| 6 | Optional: Google Places key for address lookup (`npx wrangler secret put GOOGLE_MAPS_KEY`). | Greg | Open, optional |
-| 7 | Measurers see only their own jobs (Greg, 2026-10-23): built in PR #3, live with the combined UI release. Still unanswered: import jobs from FileMaker? | Greg | Open |
-| 8 | Claude AI: company Anthropic Console account (company mailbox, not Greg's own Claude login), $50 credit, $75 monthly limit, workspace "Elite apps", key `elite-surveys-worker` put straight into Worker secret `ANTHROPIC_API_KEY`. Steps in [docs/ai-plan.md](docs/ai-plan.md) section 8. | Greg | Open |
-| 9 | Security review fixes (2026-12-09, [docs/worker-security-review.md](docs/worker-security-review.md)). Cloudflare steps for Greg, Claude's token cannot do them: (a) DONE 2026-12-09 16:55 (Greg, via Claude in Chrome): Access app "EliteFM calendar API": edit policy "EliteFM FileMaker service token", change the rule from Any valid service token to Service Token = EliteFM FileMaker; (b) rate limit: done in the Worker instead (30 calls a minute per service token, binding CAL_LIMIT, 429), because the Pro zone's 2 rate limiting rules are both used; (c) DONE 2026-12-09: measure Access app cookie changed from SameSite unset and HTTP Only off to SameSite Lax and HTTP Only on (session still 24 hours). Still to confirm: FileMaker reminder create and delete, and a private window sign in. | Greg | Open |
-| 10 | Quote reminders into Outlook (Greg chose Graph via Worker, 2026-12-09): Entra app with `Calendars.ReadWrite`, scoped to the rep mailboxes, Worker secrets and vars, and an Access service token for `/api/calendar` only. Worker code written, not deployed. Steps in [docs/calendar-graph-setup.md](docs/calendar-graph-setup.md). | Greg (Entra, Access), Claude (deploy, FileMaker) | **Worker side done and tested 2026-12-09** (create, move, delete in Greg's calendar). Entra app has no Graph grant; Exchange RBAC for Applications scope "EliteFM reps scope" (group "EliteFM reps") holds the permission. Access app "EliteFM calendar API" on /api/calendar (service auth, any valid service token; Worker accepts only client id 344c…7212.access), WAF skip rule first in custom rules, Worker elite-apps. Service token and Entra client secret expiries to diary (about 2027-12-09). CALENDAR_REPS is the five reps; FileMaker now uses the Worker for reminders. **Quote email drafts (Greg chose Graph draft, 2026-12-09):** new Exchange RBAC assignment "Application Mail.ReadWrite" for the EliteFM calendar service principal, same scope "EliteFM reps scope" (Greg's mailbox in scope, amen@ out). No Mail.Send, nothing in Entra. Worker route POST `/api/calendar/drafts` (`src/maildraft.js`, deployed; PDF max 3 MB) creates the HTML draft with the PDF in the rep's Drafts. Reason: new Outlook (Mac and Windows) ignores X-Unsent in an .eml and opens it read only with Import. Windows (Betsy) behaviour of opening Outlook is untested. |
-| 11 | Attachments in SharePoint (2026-12-16): site chosen 2026-12-17, `sites/Office68` (ATTACH_SITE set in wrangler.jsonc). Greg grants the Graph app `Sites.Selected` write on that site only, (steps in docs/attachments-graph-setup.md). Optional `TEAMS_ALERT_WEBHOOK_URL` secret for a separate failure channel. | Greg | Open |
+| 2 | Access for Scot Rigby (external measurer and fitter, emailed PIN): option A separate `fit.` address with its own Access app (recommended) or B same address with a second login method | Claude when Greg asks | Deferred until near his first job |
+| 3 | Teams survey booking card: live test with a real booking | Greg | Open |
+| 6 | Optional Google Places key for address lookup | Greg | Optional |
+| 7 | Import jobs from FileMaker into the survey app? | Greg | Unanswered; superseded in practice by the survey link work (item 13) |
+| 8 | Claude AI: company Anthropic Console account, key into Worker secret `ANTHROPIC_API_KEY` (docs/ai-plan.md section 8) | Greg | Open |
+| 9 | 2026-12-09 security fixes: confirm FileMaker reminder create and delete, and private window sign in | Greg | Open |
+| 10 | Quote reminders and email drafts via Graph: done and tested 2026-12-09. Diary the service token and Entra secret expiry (about 2027-12-09). Windows (Betsy) Outlook open untested | Greg | Diary and Windows test open |
+| 11 | 2026-12-15 security review: staff policy is now an 8 email list (new staff or measurers must be added or they get 403). Still Greg's: remove Access Edit from the standing Cloudflare token, Entra single tenant check, FileMaker secret handling, rotate token at go live | Greg | Open |
+| 12 | Xero link: connected and tested 2026-12-15. Add the apps. redirect URI in the Xero app | Greg | Open |
+| 13 | Survey link, fit details and attachments: SharePoint site `sites/Office68` chosen 2026-12-17; Greg grants the Graph app `Sites.Selected` write on that site only (docs/attachments-graph-setup.md). Optional `TEAMS_ALERT_WEBHOOK_URL` | Greg | Open |
+| 14 | Staff holidays route: deployed 2026-12-13. Greg may revoke the delegated Graph Explorer consent for gregadmin. Live data call untested until the first FileMaker pull | Greg | Open |
+| 15 | Retire `measure.` hostname once phones and FileMaker use `apps.` | Greg and Claude | Open |
 
-## 10. Known issues and gotchas
+## 8. Open cross app decisions
 
-* Never deploy from a branch whose `wrangler.jsonc` lacks `"jurisdiction": "eu"` on SURVEYS: wrangler silently creates a new North America bucket instead (happened once on 2026-10-23).
-* Tests: run `./build.sh && npm test` after every change. On a new machine run `npx playwright install chromium` once.
-* `wrangler deploy` silently creates a missing R2 bucket in North America. If the `jurisdiction: eu` line is ever lost from `wrangler.jsonc`, the Worker binds to a new empty bucket and the job list looks empty.
-* Expired Access session (24h) leaves users stuck: `sw.js` serves navigations cache-first, so the Access login never shows and the app says "Sign in again with signal". Workaround: open `/admin/` (the service worker skips it, so Access prompts). Fix handed to the release thread (2026-10-23): a `/signin` route and button, or network-first navigations.
-* R2 location hints only work the first time a bucket name is ever created. To move a bucket again, use a new name or a jurisdiction.
-* `fitOnly` is handled by its own line in `cleanMeasure` and is not in the `MFIELDS` list.
-* Fit completion photos are job level, not per item.
-* `APP_VERSION` and the service worker cache name are separate; keep them on the same number (v17 and `curtain-survey-v17` from release v17).
-* Surveys started without a measure get a 4 character random id: not safe as a key in FileMaker. Needs a full UUID (integration stage 0). Job surveys have a revision counter from v18; surveys without a job do not.
-* A phone or browser holding a job opened before v18 has no revision. Before v18.1 its save skipped the two person check and replaced the job's survey (Hotel Du Vin, 2026-10-27 09:59: Greg's browser saved a blank copy; David's copy was untouched and the pointer was put back). From v18.1 it sends X-Base-Rev -1, is refused if anything is saved, and merges first.
-* Merge (v18) works room by room. Two people in the same room both get kept, and the office picks one. The track deduction for headings other than wave, pinch and pencil is 0 until Greg says otherwise.
-* Photos upload inline as base64 in one request (up to 40 MB), which fails on poor signal. Split into one upload per photo.
-* Bed survey has no cloud upload at all.
-* EliteFM on FileMaker Cloud: the Claris ADK sees the open files but cannot read or change their schema (Cloud refuses it), so ADK work needs local copies. Get them from Admin Console > Backups > Download Backup, then Backups > Backup Message Center > Download (zip); this does not close the live file. The Databases tab Download only works once the file is closed, and the file arrives through the notifications bell, which is why it looked like it did nothing. Raise a Claris case only if no message appears in the Backup Message Center.
-* Soft furnishings app works in mm; Greg wants cm everywhere (one decimal), to change with the review work.
-* Soft furnishings app pre-fills critical choices (blind fit "Inside the recess", drop "Track to floor", pencil pleat, lined). Defaults look like measured answers. The app also computes sizes only, no fabric metres.
-* Brand mismatches in the soft furnishings app: 11 listed in [design/elite-design.md](design/elite-design.md) section 6. To fix against the design file.
+1. **Claude AI** (docs/ai-plan.md section 10): processing region, model, who uses it first. Business AI never uses Greg's own Claude account (Greg, 2026-12-07).
+2. **Terms and conditions** (Claude Doc from 2026-12-04, draft v2 Word in project files): bracketed figures for Greg; needs a Scottish solicitor.
+3. **Survey review and quoting** open items 1 to 3 (Curtainwise input format, Excel roller list, fabric roll width and repeat): [docs/survey-apps.md](docs/survey-apps.md) section 5.
+4. EliteFM open items are in each area doc's Open section and in `Docs/QUEUE.md`, not here.
 
-## 11. Open decisions
+## 9. Gotchas that span apps
 
-**Survey to FileMaker** (details in [docs/survey-to-filemaker.md](docs/survey-to-filemaker.md) section 9): all decisions agreed 2026-10-23. Decision 1 changed the same day: only surveys checked and sent by the admin team go to FileMaker.
+* `wrangler deploy` silently creates a missing R2 bucket in North America if the `jurisdiction: eu` line is lost.
+* Survey tests: `./build.sh && npm test`. Browser tests need `npm install` and Playwright first; on a fresh cloud container the 12 browser test files fail with "module not found" until then.
+* FileMaker Cloud blocks ADK schema access; ADK work needs local copies (Admin Console > Backups > Download Backup, then Backup Message Center).
+* Local file "Log in using" is on for ADK; turn it off in both files before any Cloud upload.
+* New Outlook ignores X-Unsent in .eml files, so email drafts go through Graph.
 
-**Survey review and quoting** (details in [docs/survey-review-and-quoting.md](docs/survey-review-and-quoting.md) section 8). Agreed 2026-10-23: warnings reviewed and cleared on the web admin page only, Missing and Check kinds, each cleared on its own; admin team sends checked surveys to FileMaker with a button; grouping of quote lines done in FileMaker after fabric allocation; critical choices start blank on the phone; Curtainwise returns fabric metres and making cost, and the send to Curtainwise lives in FileMaker (fabric per curtain with roll width and pattern repeat); roller blinds made by Excel (excelgb.com, Blindata portal) and priced there by the admin team, costs typed into FileMaker; roman blinds made by Curtainwise; no bulk clear of warnings; office can edit measurements, every change tracked. Still open:
-Also agreed: everything in cm (one decimal allowed), and Curtainwise CSV or Excel exports are imported into FileMaker, matched by Q- number and Location, confirmed by the office.
-1. What input format Curtainwise wants from us; a sample of their CSV or Excel export for the import mapping.
-2. Excel (rollers): keyed by hand, sizes in mm, Q- number in Customer Reference. Measure To: Recess Size for inside the recess (Excel deducts, send recess as measured, app roller deduction stays 0), Blind Size for outside (send our order size); Cloth Size unused. Excel calculates control length from install height. Recommended: printable roller list from FileMaker.
-3. `FabricDesignRanges` has no roll width or pattern repeat (Greg, 2026-10-23). To add in EliteFM: `RollWidth` and `PatternRepeat`, Number, cm, on `UI_Fabric_Edit_Card`. On the EliteFM roadmap, not gated.
+## 10. Change log (newest first; older lines in the archive copy)
 
-**Claude AI** ([docs/ai-plan.md](docs/ai-plan.md) section 10): Greg's rule (2026-12-07): the business AI must not use his own Claude account, history or memory; separate company API account, stateless calls. Open: processing region (global under the DPA recommended; Anthropic has no EU only option, AWS Bedrock EU is the alternative); model (Opus 5.5 recommended to start); who may use it first (office and admin recommended).
-
-**Supplier price list entry with AI (2026-12-11, proposal [EliteFM PR 62](https://github.com/donniemurdo/EliteFM/pull/62), Docs/PRICE_LIST_AI_PROPOSAL.md, nothing built):** Greg wants AI to read supplier price lists and match rows to products and fabrics, removing typing errors. Exact supplier code needs no AI; description matches use a shortlist, guards (product type, size, colour, unit) and bands Exact, Strong, Check, No match, and anything unsure is flagged. Admin reviews old and new cost, percent change and outliers, and Apply writes dated CostPrices rows with one effective date (old price kept as history), then Notify reps (warnings PR 59 section 5.7). Only the supplier's catalogue names and codes go to the AI, never costs, customers or quotes. About £1 to £2 per large PDF list. Build order: dated cost model, loader without AI, Worker PDF read test, AI match, warnings, options. Greg's answers 2026-12-11: Strong rows pre ticked; outlier limits rise over 7 percent and any fall; special prices (Panaz and ILIV/SMD 50m plus, CFS COM) and supplier discounts are per supplier rules in a SupplierPriceRules table; a manual price table is needed for suppliers Greg prices himself; rises usually apply to all quotes at once (effective date default today). Three real lists read (Panaz, ILIV, CFS): see proposal section 3A; Panaz and ILIV have no unique code, CFS has codes and 16 grade columns. Further answers 2026-12-11: CFS COM column only (27.78% on the sheet not relevant; Greg wants unexplained items flagged in future); discounts set per supplier at setup; sales type fabric colours by hand so Panaz and ILIV update design level cost; printed designs may link to a base cloth to avoid duplicated prices (proposal 3D, Greg agreed 2026-12-11: printed design follows base cloth price; the Panaz list's Ref column gives the design to base cloth link, so the loader proposes it for acceptance); every list row and every supplier item must be checked on each list (coverage check before Apply). 9 questions open in section 13. **Block 1 built 2026-12-11 (local files, EliteFM branch claude/price-list-block1, PR 70):** CostPrices dated rows, starting price for all products and fabrics, PRICE_ResolveCurrent and nightly script (Cloud schedule still to set up), quantity break pick on quote lines, price history on product and fabric cards. Quote line breaks use the line's metres; PO breaks count metres going to the supplier on the PO (Greg 2026-12-11), scope per design or whole PO open. Live schema differs: colours belong to the supplier not the design, no base cloth fields yet (block 1b). Next: block 2 loader without AI.
-
-**Design:** nothing open. Bed survey uses Elite CF; no SVG logos exist, the PNGs in `design/logos/` are the masters ([design/elite-design.md](design/elite-design.md) section 8).
-
-**Terms and conditions** (review 2026-12-04, [Claude Doc](https://claude.ai/artifact/Xfv5diqffc3KF3qAV7bf83)): website terms and refunds policy reviewed against how Elite now works and UK and Scots law. Not legal advice; a Scottish solicitor checks the final version. Main findings: consumers (Retail Beds) are covered but the terms are business only; no Scots governing law clause; payment (100% on acceptance) does not match invoicing per delivery; no clauses on delivery service levels, made to measure, installation or blind safety (BS EN 13120); terms and refunds page contradict on cancellation and damage reporting. Payment decided (Greg, 2026-12-04): account customers on their account terms, no account means full payment in advance on pro forma. Cross checked 2026-12-04 against supplier terms (NaughtOne, Parker Knoll, Cult, fabric houses) and Scots law: added tolerances and natural materials, order checking, warranty period, supplier charges passed on, 2 Business Day damage reporting. Curtainwise and Excel publish no trade terms; Greg to ask them for terms and tolerances. Supplier cancellation and storage charges passed on (Greg, 2026-12-04). Consolidated draft v2 with all clauses renumbered and 16 overlaps or conflicts resolved: [Claude Doc](https://claude.ai/artifact/KMnafEbQaFBVWKmMv7yBiD); its last table lists the bracketed figures Greg still has to confirm (consumer terms, reporting period, cancellation window, order acceptance, retention of title, storage, failed delivery charge). The final text goes in `AppSettings::QuoteTermsText` for the quote PDF. Website not changed.
-
-**EliteFM:** see [Docs/STATUS.md](https://github.com/donniemurdo/EliteFM/blob/main/Docs/STATUS.md) "Next session". Old system compared on 2026-12-03: [Docs/OLD_SYSTEM_GAP_LIST.md](https://github.com/donniemurdo/EliteFM/blob/main/Docs/OLD_SYSTEM_GAP_LIST.md). Greg to decide which old functions not on the roadmap to keep (suggested: needed for quote to invoice, parallel, retire), and the Copy Quote actions A to D in section 2 of that file. Elite_UI and Elite_Data XML exports still needed to confirm the new side (compared from the 2026-11-13 parse). Sales orders: Greg to answer section 7 of EliteFM Docs/SALES_ORDER_PROPOSAL.md (structure, payments tracking, block Back to Draft once ordered, commission tick, payment terms list). Survey import is not on the EliteFM roadmap; no FileMaker survey tables before Greg's go ahead and the Phase 1 gate.
-
-**EliteFM purchasing and Xero (2026-12-09):** Greg answered the purchasing decisions; Xero PO and bill matching designed in EliteFM Docs/PURCHASING_PROPOSAL.md section 12 ([PR 32](https://github.com/donniemurdo/EliteFM/pull/32)). FileMaker owns POs and pushes them to Xero via the Worker; bills stay in Xero, created from the PO, and are pulled back and matched on a PO number line. Decided X1 to X6 (Greg, 2026-12-09): FileMaker emails the PO PDF; PO- prefix continuing the old system sequence (not Xero's PO-0044); bills entered in Xero only (accountants' source of truth); £1 per PO tolerance plus Price differs on every line and a supplier price variance list; Received not billed after 30 days; old open POs imported at go live after Greg closes the ones open by mistake, keeping their bare numbers in Xero (only new POs use PO- in Xero). Quarterly stock take to be designed from scratch in its own thread to an accountant's standard (Greg, 2026-12-09). Settlement discounts mean PO and bill totals differ; matching ignores discount lines.
-
-**EliteFM expired quotes (2026-12-07):** open decision for Greg: should a Sent quote with no Valid Until count as expired after N days sent (suggested 90)? Today it stays Current until marked lost. The same build must still be made on the Cloud files.
-
-**EliteFM saved products and sales packs** (Greg 2026-12-06): proposal v2 in EliteFM Docs/CUSTOMER_PRODUCTS_PROPOSAL.md on branch `claude/project-thread-f75akz`. Agreed: shared product table usable by several customers, sales packs (Meallmore bedroom set), carriage charge set by delivery address, no customer product codes. Greg OK'd the build 2026-12-06 with the recommended options. Block 1 (data) built in the local files 2026-12-06; blocks 2 to 6 wait for the sales order thread to finish its turn in the same files. New tables have default privilege set access: check before go live.
-
-**EliteFM state at 2026-12-09 (tidy up):** purchasing schema block 1 built in the local files (PurchaseOrders, lines, line sources, history, surcharges, Xero bill mirror; no queue page, merging or Xero push yet, PO queue since built on 2026-12-10, see the line below). Quote email now makes an HTML draft in Outlook through the Worker (Graph, Mail.ReadWrite granted to the EliteFM reps scope); the .eml route was dropped. Quote status changes go through actions only, free dropdown for Greg only, sent date cleared on Draft. Payment terms default Pro forma, Account only through a trade application. New Company script built (legal name, Companies House number). Proposals written, nothing built: company groups and sites (EliteFM PR 35), trade application (PR 34), quarterly stock take (PR 33), marketing (PR 24, answers applied in PR 28). Open EliteFM PR 18 (ticks and bulk actions, includes local file work) is left for Greg to merge.
-
-**Test data to delete or reset at go live (local files only, never on Cloud):** test POs (PO- serial test, next 1) and their lines, sources, history, surcharges and Xero bill mirror rows; test companies named Test... (Test Oakwood Hotels Ltd, Test Harbour Cafe Group, Test Meridian Interiors, Test Riverside Care Homes and the rest, with contacts and addresses); test fabrics and products, references *-TEST-nnn, example.com emails; test quotes and sales orders; reset Q-, S-, PO- serials to follow the old system. Turn off "Log in using" in File Options on both local files before any Cloud upload.
-
-**EliteFM purchase order queue (2026-12-10, done in the local files, drafts only):** Purchasing tab on the sales order, Process POs across several sales, PO page and PO list, same item and fabric merged per supplier and destination with the sale lines kept as sources. Tested by script with throwaway data. Open: Greg has not seen the screens; no "customer supplied fabric" field, so that Into Elite rule is not built; Staff privilege set needs access to the purchasing tables before go live; next steps are sending the PO (PDF and email), statuses after Draft and receiving. Branch `claude/project-thread-blzq9k` in EliteFM.
-
-**EliteFM Send SOC checks (2026-12-10, local files, branch `claude/project-thread-y47qvd` in EliteFM):** Send SOC is a hard stop with a list of what is missing: Delivery line with method and cost (or Customer collects, or uplift); TBC fabric only after Betsy or Greg OK it (per staff flag, logged in SalesHistory); sale still flagged Ex works carriage to be confirmed (Carriage confirmed button clears it; a Delivery line with method and cost on an ex works sale raises a warning). "Order without SOC" removed: POs only after SOC sent, TBC lines may then be on POs. Once a PO is sent the sale locks; Admin only Reopen with warning, red "Changed after PO" pill compares edits to POs. Tested by script only, Greg has not checked on screen. Open: no PO Send button yet so the lock cannot trigger in practice; restore of deleted lines and undo split not blocked by the lock; red pill not on PO page; TBC fabrics of the same range from different sales merge into one PO line (suggest keep separate); Copy Quote does not copy the ex works flag (known gap). Internal notes (sale Delivery tab, and per line) stay editable on a locked sale, logged in SalesHistory, no Changed flag, never on SOC or PO PDFs. Locked sale also blocks restoring a deleted line and undoing a split. Copy Quote works on any status (copy starts Draft), now copies ex works, description, customer notes (same customer only), carriage choices, adds a Copied from history note; leaves out internal notes, colour/highlight, customer reference, dates, history, group, PO and tracking. Open: Greg to confirm copy extras (remove discounts and change rep for a different customer, discontinued warning); Cost changed price flag (blocks sending quote until each flag Updated or Kept) is a separate thread; TBC fabric must stay off fabric POs until confirmed (PO thread); Changed after PO pill on PO pages (PO thread).
-
-**EliteFM central warnings and oversight (2026-12-11, proposal only, EliteFM PR 59, `Docs/WARNINGS_PROPOSAL.md`):** Greg wants one helicopter view because humans miss things, with internal alerts in Teams. Proposal: a stored warning register (WarningTypes, Warnings, WarningLog, WARN_Sync scripts) feeding a Home Needs attention panel, a `UI_Attention` list that the Sales overview needs attention panels become views of, the Worker hosted wall TV page (FileMaker pushes a snapshot every 5 minutes, stale banner) and Teams (Workflows webhook cards, 08:30 digest, escalation chat for Betsy and Greg, hourly cap). Inventory of about 55 warning types across current proposals. Nothing built. Greg 2026-12-11: register agreed, Office alerts channel agreed, Worker posts to Teams, wall TV shows references and counts only (no customer names or values) with detail on an Admin desk FileMaker screen, TV push only on change plus 15 minute heartbeat, hourly cap must roll overflow into one summary card and never drop items. New: price list notices to the Supplier updates channel (effective dated supplier prices, rep tagged with their quotes and customers). Also agreed 2026-12-11: SOC sent is the order date (quotes before it can be repriced when a price list arrives); rep chooses current or new price at pick time; PDF line only on old price; wall screens show full data by default with an Admin Home privacy button that sends a redacted snapshot; three wall screens recommended (Plan, Supply, Control) replacing Betsy's whiteboards, 4K 55 inch signage displays driven by one computer with three outputs; holiday stays in Microsoft; AI price list matching to be designed in its own thread. Settled 2026-12-11: Furniture makers panel on the Supply screen, no evening auto hide (screens switched off at night, lost feed still drops to hidden), costs and margin never on the wall, privacy button Admin only. Screens are side by side so one computer with three 4K outputs drives all three. Open: question 15 and the rest of section 11, and Greg must create the new Teams destinations (Workflow URLs go in as Worker secrets) once agreed. Teams direct messages from the app are not planned (app only Graph cannot send chat messages, to verify).
-Open (EliteFM lists): Filter pop up not seen live; Payment chase and Groups not viewed. Test quotes Q-020190 to Q-020198 have blank status and date 30/01/0001.
-
-EliteFM calendar layers, Home header, quote and sale links, spacing (2026-12-13, fixes 25, 63, 65 to 67, local files only, EliteFM branch claude/project-thread-3anul3): one Layers button on Home and the team calendar; Goods out and Fits are greyed until customer delivery booking and the fitting diary are built. The S- number on a quote and the Quote button on a sale now open the right record, with a Back button. 5 scripts, 13 table occurrences and 1 function that nothing used were removed with Greg's OK (list in EliteFM Docs/STATUS.md). Not tested: Sales rep and Admin logins.
-
-Open (EliteFM company groups, 2026-12-13): No list of lead sources yet. Keep the SearchTypes, NavItems and HelpTopics rows at go live.
-
-## 12. Change log
-
-| Date | What changed |
+| Date | Change |
 |---|---|
+<<<<<<< HEAD
 | 2026-12-16 | System review docs tidy: section 3 table repaired (two change log rows moved here), section 7 pointer, EliteFM STATES.md, glossary, day one reports, GDPR steps, device table, accountant questions, training plan, STATUS archived to 53 KB. |
 | 2026-12-10 | EliteFM Send SOC delivery, TBC fabric and ex works blocks, Order without SOC removed, sale lock after PO sent with Admin reopen (local files only, Cloud not touched, no infrastructure actions). See section 7. |
 | 2026-12-09 | Security review of the elite-apps Worker (docs/worker-security-review.md). Fixed and deployed from survey repo [PR 13](https://github.com/donniemurdo/elite-softfurnishing-survey/pull/13) branch claude/worker-security-fixes (version 22958687): calendar PATCH and DELETE only touch events in category Quote chase; CSRF check on all /api/ changes (foreign Origin or cross site Sec-Fetch-Site refused, JSON content type required); CSP, X-Frame-Options, HSTS on all pages. Not changed: Access policy and rate limit (infra item 9, Greg). Remaining low findings 4 to 8 open. |
@@ -332,3 +195,13 @@ Open (EliteFM company groups, 2026-12-13): No list of lead sources yet. Keep the
 **Link survey app and add attachments, Worker side built, not deployed (2026-12-16):** survey repo branch `claude/project-thread-gwd5gf`, design and setup in [docs/attachments-graph-setup.md](docs/attachments-graph-setup.md). New service token routes `GET/POST /api/calendar/survey` (job number, status pill and link by Q- or S- ref; fit details to the job, creates a fit only job if none), `GET/POST /api/calendar/attachments` (SharePoint, link kept in FileMaker), admin deep link `/admin/?job=<id>`, and Teams failure cards (5xx on FileMaker routes, survey API errors, nightly holiday job; one per area per hour). Test file `tests/tatt.mjs` passes; the browser test files (ta, t2, t3 and others) already failed before this change in the cloud container. **To do:** (1) Greg's go to deploy; (2) Greg picks the SharePoint site and grants Sites.Selected write (infra item 11 below); (3) FileMaker side (survey pill and button on quote, fit details push from the sale, attachment buttons on quote, sale and PO) needs a local files slot from the coordinator; (4) FileMaker should check HTTP status on every Insert from URL. Also removed the account email from the address lookup User-Agent.
 
 **Deployed 2026-12-17 (Greg's go):** elite-apps Worker version 5c361112 from survey main a39fde5, which holds survey PRs 22, 23 and 24 (Teams route, Xero contact link routes, survey link, fit details, SharePoint attachments, failure cards, `/admin/?job=` deep link). Previous live version was from 2026-12-16 08:43. Unauthenticated calls to `/api/me` and `/api/calendar/survey` return 403. Attachments still fail until Greg grants Sites.Selected write on `sites/Office68` (infra item 11); the FileMaker side of the survey link and attachments is not built. Mistake logged: PR 22 was merged into its stacked Teams branch, and that branch (PR 24) into main, before the scope was confirmed; Greg then cleared the deploy.
+=======
+| 2026-12-17 | EliteFM system review builds finished in local files (detail in EliteFM Docs/STATUS.md, Docs/QUEUE.md). Service visits and Elite items off POs handed to the standing FileMaker thread. |
+| 2026-12-17 | Cleanup: 21 unmerged elite-shared branches and 17 EliteFM branches of notes merged; note rewritten to cross app only; survey history to docs/survey-apps.md; full previous note archived; EliteFM Docs/system/ area docs, QUEUE.md, docs check added. Survey PRs 22 to 24 deployed (version 5c361112). |
+| 2026-12-17 | Attachments SharePoint site set to `sites/Office68` (survey PR 23, not merged). |
+| 2026-12-16 | Staff Access policy changed to an 8 email list (Greg approved). EliteFM system review builds, staged payments, invoicing blocks 5 and 6, delivery plan finished, Copy Quote modes (local files). |
+| 2026-12-15 | Worker on apps. hostname; FileMaker moved to apps.; Xero link block 0 deployed; Worker security review end to end. |
+| 2026-12-13 | Staff holidays route deployed; Companies House lookup; company groups; customer products blocks 4 to 6 (local files). |
+>>>>>>> origin/main
+
+**FileMaker side of survey link and attachments built (2026-12-17, local EliteFM files only, not on Cloud):** quote has a Survey pill, Open survey button and Files button; sale Delivery tab has a booked fit visit (with Fit time) and Send fit details to survey app; Files window on quote, sale and PO (Add, Open, Try again, Remove as soft delete). EliteFM branch `claude/project-thread-0hzmb2`. Waiting on the Office68 write grant (infra item 11). Tested by script against a local reply server and a read only lookup on the live Worker; a real fit send, a real upload, the file picker, opening a SharePoint link, the Remove confirm and non admin logins are not yet tested, and screens were checked from saved PDFs, not live. The Worker returns no job number, only its internal job id (shown in the pill tooltip).
