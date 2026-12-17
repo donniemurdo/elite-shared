@@ -94,7 +94,7 @@ Done items are in the archive copy.
 | 13 | Survey link, fit details and attachments: DONE 2026-12-17. Graph app has `Sites.Selected` write on `sites/Office68` only; test upload from FileMaker (S-000315) landed in Documents/EliteFM Attachments/Sales/S-000315. Graph Explorer consents for gregadmin revoked and gregadmin removed as site admin (2026-12-17). Write covers the whole Office68 site. Site ID elitebedding.sharepoint.com,9625a339-c55e-41da-b1bd-4e51119d3e23,bcfdcc89-36d5-4416-bd71-680da7fe8674. Optional `TEAMS_ALERT_WEBHOOK_URL` | Greg | Done |
 | 14 | Staff holidays route: deployed 2026-12-13. Greg may revoke the delegated Graph Explorer consent for gregadmin. Live data call untested until the first FileMaker pull | Greg | Open |
 | 15 | Retire `measure.` hostname once phones and FileMaker use `apps.` | Greg and Claude | Open |
-| 16 | FileMaker routes tidy: Worker now serves `/api/fm/<reminders, drafts, files, survey, holidays, companieshouse, vat, teams, xero/...>` (deployed 2026-12-17). Greg adds `apps.elitecontractfurniture.co.uk/api/fm` to the Access app "EliteFM calendar API" and to the WAF skip rule; FileMaker then switches (EliteFM QUEUE item 9); then Claude removes the old `/api/calendar/` paths | Greg, FileMaker thread, Claude | Open |
+| 16 | FileMaker routes tidy: DONE 2026-12-17. Worker serves only `/api/fm/<reminders, drafts, files, survey, holidays, companieshouse, vat, teams, xero/...>`; old `/api/calendar/` removed (Worker 47c68018). Still Greg's: in the Access app "EliteFM calendar API" delete the two `/api/calendar` entries, and in the WAF skip rule drop the `/api/calendar/` path. FileMaker Cloud must use `/api/fm/` at go live | Greg | Cleanup open |
 
 ## 8. Open cross app decisions
 
@@ -115,7 +115,7 @@ Done items are in the archive copy.
 
 | Date | Change |
 |---|---|
-| 2026-12-17 | Worker: added `/api/fm/` route names for FileMaker (old `/api/calendar/` kept until the switch). Deployed. |
+| 2026-12-17 | Worker: FileMaker routes moved to `/api/fm/`, old `/api/calendar/` removed. Deployed (47c68018). |
 | 2026-12-17 | EliteFM system review builds finished in local files (detail in EliteFM Docs/STATUS.md, Docs/QUEUE.md). Service visits and Elite items off POs handed to the standing FileMaker thread. |
 | 2026-12-17 | Cleanup: 21 unmerged elite-shared branches and 17 EliteFM branches of notes merged; note rewritten to cross app only; survey history to docs/survey-apps.md; full previous note archived; EliteFM Docs/system/ area docs, QUEUE.md, docs check added. Survey PRs 22 to 24 deployed (version 5c361112). |
 | 2026-12-17 | Attachments SharePoint site set to `sites/Office68` (survey PR 23, not merged). |
