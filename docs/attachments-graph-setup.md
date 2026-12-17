@@ -22,9 +22,9 @@ All routes sit under `/api/calendar/`, so they use the same Access service token
 * Links open for people who have access to the SharePoint site (not anonymous).
 
 ### Setup Greg must do (nothing is done yet)
-1. Pick the SharePoint site and library (suggest a new private site or a folder in a site only office staff can open). Decide the site hostname:/sites/name.
+1. Site chosen by Greg 2026-12-17: https://elitebedding.sharepoint.com/sites/Office68 (default Documents library, folder `EliteFM Attachments`). Check who has access to that site: attachment links open for anyone who can open it.
 2. Entra: the existing Graph app needs `Sites.Selected` (application) with WRITE on that site only. Grant it with `POST /sites/{site-id}/permissions` (role `write`), same method as the HR holidays read grant in holidays-graph-setup.md. Greg's consent.
-3. Add to wrangler.jsonc vars: `ATTACH_SITE` (hostname:/sites/name) and optionally `ATTACH_ROOT` (default "EliteFM Attachments"). Until set the route answers 503.
+3. `ATTACH_SITE` is already set in wrangler.jsonc to `elitebedding.sharepoint.com:/sites/Office68` (optional `ATTACH_ROOT`, default "EliteFM Attachments"). Until the grant in step 2 is done, uploads fail with 502.
 
 ## 4. Failure warnings
 * A Teams card goes to the existing Measure & Fit channel when: any `/api/calendar/*` route returns 5xx, the survey app API throws, or the nightly holiday refresh fails. Contents: area, status and URL path only, never request bodies, names or secrets. One card per area per hour (marker in R2 `alerts/`).
