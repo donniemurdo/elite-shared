@@ -95,6 +95,7 @@ Done items are in the archive copy.
 | 14 | Staff holidays route: deployed 2026-12-13. Greg may revoke the delegated Graph Explorer consent for gregadmin. Live data call untested until the first FileMaker pull | Greg | Open |
 | 15 | Retire `measure.` hostname once phones and FileMaker use `apps.` | Greg and Claude | Open |
 | 16 | FileMaker routes tidy: DONE 2026-12-17. Worker serves only `/api/fm/<reminders, drafts, files, survey, holidays, companieshouse, vat, teams, xero/...>`; old `/api/calendar/` removed (Worker 47c68018). Still Greg's: in the Access app "EliteFM calendar API" delete the two `/api/calendar` entries, and in the WAF skip rule drop the `/api/calendar/` path. FileMaker Cloud must use `/api/fm/` at go live | Greg | Cleanup open |
+| 17 | Wall TV (Worker `/wall/plan`, `/wall/supply`, `/wall/control`, FileMaker pushes to `/api/fm/wall/snapshot` and `/heartbeat`). Needs Greg: a new Access app "Wall TV" on `apps.elitecontractfurniture.co.uk/wall` (staff policy plus a kiosk service token, session 1 month), its AUD added to `POLICY_AUD`, the token client id in `WALL_CLIENT_IDS`. Steps in the survey repo PR. `/api/fm/wall/*` is already covered by the existing `/api/fm` Access app and WAF skip | Greg | Open |
 
 ## 8. Open cross app decisions
 
@@ -115,6 +116,7 @@ Done items are in the archive copy.
 
 | Date | Change |
 |---|---|
+| 2026-12-17 | Worker: wall TV routes and pages built (survey PR, branch claude/project-thread-efg61c). Snapshot in R2 `wall/snapshot.json`, latest only. Kiosk login needs Greg (item 17). |
 | 2026-12-17 | Worker: FileMaker routes moved to `/api/fm/`, old `/api/calendar/` removed. Deployed (47c68018). |
 | 2026-12-17 | EliteFM system review builds finished in local files (detail in EliteFM Docs/STATUS.md, Docs/QUEUE.md). Service visits and Elite items off POs handed to the standing FileMaker thread. |
 | 2026-12-17 | Cleanup: 21 unmerged elite-shared branches and 17 EliteFM branches of notes merged; note rewritten to cross app only; survey history to docs/survey-apps.md; full previous note archived; EliteFM Docs/system/ area docs, QUEUE.md, docs check added. Survey PRs 22 to 24 deployed (version 5c361112). |
