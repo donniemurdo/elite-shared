@@ -267,6 +267,8 @@ EliteFM calendar layers, Home header, quote and sale links, spacing (2026-12-13,
 Open (EliteFM company groups, 2026-12-13): No list of lead sources yet. Keep the SearchTypes, NavItems and HelpTopics rows at go live.
 **EliteFM PO acknowledgement and chasing (2026-12-11):** to do: Greg checks on screen (Reply and Chase pop ups, Filter, empty list, one real chaser draft in the purchasing mailbox, View only and Sales rep logins); delete test POs PO-ZZA1 to PO-ZZA5 at go live; PO chase layer on the team calendar not built; merge PR 58 then PR 61; same build still to reach Cloud.
 
+**EliteFM saved products and sales packs** (Greg 2026-12-06): proposal v2 in EliteFM Docs/CUSTOMER_PRODUCTS_PROPOSAL.md on branch `claude/project-thread-f75akz`. Agreed: shared product table usable by several customers, sales packs (Meallmore bedroom set), carriage charge set by delivery address, no customer product codes. Greg OK'd the build 2026-12-06 with the recommended options. Block 1 (data) built in the local files 2026-12-06; blocks 2 to 6 wait for the sales order thread to finish its turn in the same files. New tables have default privilege set access: check before go live.
+
 ## 12. Change log
 
 | Date | What changed |
