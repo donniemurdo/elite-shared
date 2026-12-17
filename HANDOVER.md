@@ -91,9 +91,10 @@ Done items are in the archive copy.
 | 10 | Quote reminders and email drafts via Graph: done and tested 2026-12-09. Diary the service token and Entra secret expiry (about 2027-12-09). Windows (Betsy) Outlook open untested | Greg | Diary and Windows test open |
 | 11 | 2026-12-15 security review: staff policy is now an 8 email list (new staff or measurers must be added or they get 403). Still Greg's: remove Access Edit from the standing Cloudflare token, Entra single tenant check, FileMaker secret handling, rotate token at go live | Greg | Open |
 | 12 | Xero link: connected and tested 2026-12-15. Add the apps. redirect URI in the Xero app | Greg | Open |
-| 13 | Survey link, fit details and attachments: SharePoint site `sites/Office68` chosen 2026-12-17; Greg grants the Graph app `Sites.Selected` write on that site only (docs/attachments-graph-setup.md). Optional `TEAMS_ALERT_WEBHOOK_URL` | Greg | Open |
+| 13 | Survey link, fit details and attachments: DONE 2026-12-17. Graph app has `Sites.Selected` write on `sites/Office68` only; test upload from FileMaker (S-000315) landed in Documents/EliteFM Attachments/Sales/S-000315. Graph Explorer consents for gregadmin revoked and gregadmin removed as site admin (2026-12-17). Write covers the whole Office68 site. Attachment DELETE moves files to a Removed subfolder (Worker f9cdd218). Site ID elitebedding.sharepoint.com,9625a339-c55e-41da-b1bd-4e51119d3e23,bcfdcc89-36d5-4416-bd71-680da7fe8674. Optional `TEAMS_ALERT_WEBHOOK_URL` | Greg | Done |
 | 14 | Staff holidays route: deployed 2026-12-13. Greg may revoke the delegated Graph Explorer consent for gregadmin. Live data call untested until the first FileMaker pull | Greg | Open |
 | 15 | Retire `measure.` hostname once phones and FileMaker use `apps.` | Greg and Claude | Open |
+| 16 | FileMaker routes tidy: DONE 2026-12-17. Worker serves only `/api/fm/<reminders, drafts, files, survey, holidays, companieshouse, vat, teams, xero/...>`; old `/api/calendar/` removed (Worker 47c68018). Still Greg's: in the Access app "EliteFM calendar API" delete the two `/api/calendar` entries, and in the WAF skip rule drop the `/api/calendar/` path. FileMaker Cloud must use `/api/fm/` at go live | Greg | Cleanup open |
 
 ## 8. Open cross app decisions
 
@@ -114,6 +115,7 @@ Done items are in the archive copy.
 
 | Date | Change |
 |---|---|
+| 2026-12-17 | Worker: FileMaker routes moved to `/api/fm/`, old `/api/calendar/` removed. Deployed (47c68018). |
 | 2026-12-17 | EliteFM system review builds finished in local files (detail in EliteFM Docs/STATUS.md, Docs/QUEUE.md). Service visits and Elite items off POs handed to the standing FileMaker thread. |
 | 2026-12-17 | Cleanup: 21 unmerged elite-shared branches and 17 EliteFM branches of notes merged; note rewritten to cross app only; survey history to docs/survey-apps.md; full previous note archived; EliteFM Docs/system/ area docs, QUEUE.md, docs check added. Survey PRs 22 to 24 deployed (version 5c361112). |
 | 2026-12-17 | Attachments SharePoint site set to `sites/Office68` (survey PR 23, not merged). |
