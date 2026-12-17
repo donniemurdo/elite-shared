@@ -118,7 +118,7 @@ Done items are in the archive copy.
 | 2026-12-17 | Worker: FileMaker routes moved to `/api/fm/`, old `/api/calendar/` removed. Deployed (47c68018). |
 | 2026-12-17 | EliteFM system review builds finished in local files (detail in EliteFM Docs/STATUS.md, Docs/QUEUE.md). Service visits and Elite items off POs handed to the standing FileMaker thread. |
 | 2026-12-17 | Cleanup: 21 unmerged elite-shared branches and 17 EliteFM branches of notes merged; note rewritten to cross app only; survey history to docs/survey-apps.md; full previous note archived; EliteFM Docs/system/ area docs, QUEUE.md, docs check added. Survey PRs 22 to 24 deployed (version 5c361112). |
-| 2026-12-17 | Attachments SharePoint site set to `sites/Office68` (survey PR 23, not merged). |
+| 2026-12-17 | Survey link, fit details, SharePoint attachments and failure Teams cards live: survey PRs 22 to 26 merged and deployed, FileMaker side built and seen on screen (EliteFM PR 98). Graph app has `Sites.Selected` write on `sites/Office68`; Greg tested upload and Remove on S-000315. Left: a real fit send. |
 | 2026-12-16 | Staff Access policy changed to an 8 email list (Greg approved). EliteFM system review builds, staged payments, invoicing blocks 5 and 6, delivery plan finished, Copy Quote modes (local files). |
 | 2026-12-15 | Worker on apps. hostname; FileMaker moved to apps.; Xero link block 0 deployed; Worker security review end to end. |
 | 2026-12-13 | Staff holidays route deployed; Companies House lookup; company groups; customer products blocks 4 to 6 (local files). |
