@@ -114,6 +114,7 @@ Done items are in the archive copy.
 
 | Date | Change |
 |---|---|
+| 2026-12-17 | EliteFM system review builds finished in local files (detail in EliteFM Docs/STATUS.md, Docs/QUEUE.md). Service visits and Elite items off POs handed to the standing FileMaker thread. |
 | 2026-12-17 | Cleanup: 21 unmerged elite-shared branches and 17 EliteFM branches of notes merged; note rewritten to cross app only; survey history to docs/survey-apps.md; full previous note archived; EliteFM Docs/system/ area docs, QUEUE.md, docs check added. Survey PRs 22 to 24 deployed (version 5c361112). |
 | 2026-12-17 | Attachments SharePoint site set to `sites/Office68` (survey PR 23, not merged). |
 | 2026-12-16 | Staff Access policy changed to an 8 email list (Greg approved). EliteFM system review builds, staged payments, invoicing blocks 5 and 6, delivery plan finished, Copy Quote modes (local files). |
