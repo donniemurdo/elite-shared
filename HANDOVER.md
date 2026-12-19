@@ -116,7 +116,7 @@ Done items are in the archive copy.
 
 | Date | Change |
 |---|---|
-| 2026-12-19 | Worker: survey PR 29 (measure jobs from FileMaker, measurer list) deployed from main (version 139965dd, 13:27 UK). Worker tests pass; browser tests could not run in the cloud container (Playwright browser mismatch). Endpoints not checked from the container (Cloudflare 403 challenge): Greg to confirm the quote Measure / survey pop up. |
+| 2026-12-19 | Worker: survey PR 29 (measure jobs from FileMaker, measurer list) deployed from main (version 139965dd, 12:27 UK). Worker tests pass; browser tests could not run in the cloud container (Playwright browser mismatch). Endpoints not checked from the container (Cloudflare 403 challenge): Greg to confirm the quote Measure / survey pop up. |
 | 2026-12-17 | Worker: wall TV routes and pages deployed (survey PR 27, version b99b888c). Snapshot in R2 `wall/snapshot.json`, latest only. New Access app Wall TV and kiosk account wall@ (item 17). |
 | 2026-12-17 | Worker: FileMaker routes moved to `/api/fm/`, old `/api/calendar/` removed. Deployed (47c68018). |
 | 2026-12-17 | EliteFM system review builds finished in local files (detail in EliteFM Docs/STATUS.md, Docs/QUEUE.md). Service visits and Elite items off POs handed to the standing FileMaker thread. |
