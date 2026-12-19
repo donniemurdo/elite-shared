@@ -9,7 +9,7 @@ Read this first. It holds cross app facts only: how we work, where things live, 
 * **GitHub is the link** between this project (claude.ai) and Claude Code on Greg's Mac. No live sync. Pull before, push after.
 * **The repos are the record.** Claude Code on the Mac cannot see the project chat or its memory, so every decision must end up in a repo doc. Project memory holds pointers only.
 * **Where work happens:** FileMaker work in the local Elite_UI and Elite_Data copies on Greg's Mac (ADK, agentic-fm, Remote Control). App, Worker and Cloudflare work in the cloud project.
-* **Local FileMaker files: one session at a time.** Two sessions at once crashed FileMaker (2026-12-16). Order of work is in EliteFM [Docs/QUEUE.md](https://github.com/donniemurdo/EliteFM/blob/main/Docs/QUEUE.md). Worker, Xero API, docs and planning run in parallel because they do not touch the files.
+* **Local FileMaker files: one session at a time.** Two sessions at once crashed FileMaker (2026-12-16). Order of work is in EliteFM [Docs/QUEUE.md](https://github.com/donniemurdo/EliteFM/blob/main/Docs/QUEUE.md). The standing FileMaker thread is the only editor of QUEUE.md; other threads message it their queue change (Greg, 2026-12-17, after two items were lost in a merge). Worker, Xero API, docs and planning run in parallel because they do not touch the files.
 * **Release:** EliteFM builds stay in the local files until the Cloud upload at go live (strip ADK parts, turn off "Log in using", re-encrypt). Worker changes deploy from `elite-softfurnishing-survey` main only.
 * **Small, single goal threads**, Sonnet 5.5 by default; ask Greg before a higher model. At most 2 subagents at once.
 
